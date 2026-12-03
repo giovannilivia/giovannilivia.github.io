@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Super Mario Collection — Games</title>
+  <link rel="stylesheet" href="csstext/style.css">
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="logo">
+      <a href="index.html">
+        <img src="assets/mario-logo.png" alt="Mario Logo" class="logo-img">
+        <span>Mario Collection</span>
+      </a>
+    </div>
+
+    <nav aria-label="Primary Navigation">
+      <ul class="nav-list">
+        <li class="has-dropdown">
+          <button type="button" class="dropdown-trigger" aria-expanded="false">Games</button>
+          <ul class="dropdown-menu">
+            <li class="menu-label">Quick Filter</li>
+            <li><button type="button" data-quick-favorites="true">My Favorites</button></li>
+            <li><button type="button" data-quick-category="Mainline">Mainline</button></li>
+            <li><button type="button" data-quick-category="MarioKart">MarioKart</button></li>
+            <li><button type="button" data-quick-category="Mario Party">Mario Party</button></li>
+            <li><button type="button" data-quick-category="Super Smash Bros.">Super Smash Bros.</button></li>
+            <li><button type="button" data-quick-category="Sports">Sports</button></li>
+            <li><button type="button" data-quick-category="Luigi">Luigi</button></li>
+            <li><button type="button" data-quick-category="Yoshi">Yoshi</button></li>
+            <li><button type="button" data-quick-category="Wario">Wario</button></li>
+            <li><button type="button" data-quick-category="Donkey Kong">Donkey Kong</button></li>
+            <li><button type="button" data-quick-category="Other Spinoff">Other Spinoff</button></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="status-bar">
+      <div>
+        <h1>Super Mario Games Collection</h1>
+        <p id="active-summary">Showing all games</p>
+      </div>
+
+      <div class="search-box" id="game-search-box">
+        <div class="search-input-row">
+          <input
+            type="search"
+            id="game-search-input"
+            class="search-input"
+            placeholder="Search any game..."
+            autocomplete="off"
+            aria-label="Search every game"
+            aria-expanded="false"
+            aria-controls="game-search-results"
+          >
+          <button type="button" id="clear-search-btn" class="search-clear-btn" aria-label="Clear search">Clear</button>
+        </div>
+        <ul id="game-search-results" class="search-results-dropdown" role="listbox" aria-label="Matching games"></ul>
+      </div>
+    </section>
+
+    <section class="filters-panel" aria-label="Filter and Sort Games">
+      <div class="filter-group">
+        <span class="filter-label">Favorites</span>
+        <div class="filter-blocks" id="favorites-filter-blocks" role="group" aria-label="Filter by Favorites">
+          <button type="button" data-favorites="all" class="active">All Games</button>
+          <button type="button" data-favorites="only">My Favorites</button>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">Console</span>
+        <div class="filter-blocks" id="console-filter-blocks" role="group" aria-label="Filter by Console">
+          <button type="button" data-console="All" class="active">All Consoles</button>
+          <button type="button" data-console="Nintendo DS">DS</button>
+          <button type="button" data-console="Wii">Wii</button>
+          <button type="button" data-console="Nintendo 3DS">3DS</button>
+          <button type="button" data-console="Wii U">Wii U</button>
+          <button type="button" data-console="Nintendo Switch">Switch</button>
+          <button type="button" data-console="Nintendo Switch 2">Switch 2</button>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">Category</span>
+        <div class="filter-blocks" id="category-filter-blocks" role="group" aria-label="Filter by Category">
+          <button type="button" data-category="All" class="active">All Categories</button>
+          <button type="button" data-category="Mainline">Mainline</button>
+          <button type="button" data-category="MarioKart">MarioKart</button>
+          <button type="button" data-category="Mario Party">Mario Party</button>
+          <button type="button" data-category="Super Smash Bros.">Super Smash Bros.</button>
+          <button type="button" data-category="Sports">Sports</button>
+          <button type="button" data-category="Luigi">Luigi</button>
+          <button type="button" data-category="Yoshi">Yoshi</button>
+          <button type="button" data-category="Wario">Wario</button>
+          <button type="button" data-category="Donkey Kong">Donkey Kong</button>
+          <button type="button" data-category="Other Spinoff">Other Spinoff</button>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">Sort By</span>
+        <div class="filter-blocks" id="sort-filter-blocks" role="group" aria-label="Sort Games By">
+          <button type="button" data-sort="year-desc" class="active">Newest Release</button>
+          <button type="button" data-sort="year-asc">Oldest Release</button>
+          <button type="button" data-sort="title-asc">Title (A–Z)</button>
+          <button type="button" data-sort="title-desc">Title (Z–A)</button>
+          <button type="button" data-sort="sales-desc">Sales (High–Low)</button>
+          <button type="button" data-sort="sales-asc">Sales (Low–High)</button>
+        </div>
+      </div>
+
+      <div class="filter-meta">
+        <span id="results-count">0 games</span>
+        <button type="button" id="reset-filters-btn" class="reset-btn">Reset Filters</button>
+      </div>
+    </section>
+
+    <section id="games-grid" class="collection-grid" aria-live="polite"></section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Super Mario Collection Archive</p>
+    <button type="button" class="back-to-top-btn" aria-label="Back to top" title="Back to top">
+      <span class="back-to-top-frame">
+        <img src="assets/cataquackidle.png" alt="Back to top" class="back-to-top-img">
+      </span>
+    </button>
+  </footer>
+
+  <script>
+    const FAVORITE_KEYS = new Set([
+      "Super Mario 64 DS__Nintendo DS",
+      "Super Mario Maker 2__Nintendo Switch",
+      "Mario Kart 8 Deluxe__Nintendo Switch",
+      "Super Smash Bros. Ultimate__Nintendo Switch",
+      "New Super Mario Bros. Wii__Wii",
+      "Super Mario Party Jamboree__Nintendo Switch",
+      "Super Mario 3D World__Wii U",
+      "Nintendo Land__Wii U",
+      "Luigi's Mansion: Dark Moon__Nintendo 3DS",
+      "New Super Mario Bros. U__Wii U"
+    ]);
+
+    const GAMES = [
+      // Nintendo DS
+      {
+        title: "Diddy Kong Racing DS",
+        console: "Nintendo DS",
+        category: "Other Spinoff",
+        year: 2007,
+        sales: 1.5,
+        image: "DKRDS_NA_box_art.jpg.webp"
+      },
+      {
+        title: "Mario vs. Donkey Kong: Mini-Land Mayhem!",
+        console: "Nintendo DS",
+        category: "Other Spinoff",
+        year: 2010,
+        sales: 2.38,
+        image: "MvsDKMLM.jpg.webp"
+      },
+      {
+        title: "Mario & Luigi: Bowser's Inside Story",
+        console: "Nintendo DS",
+        category: "Other Spinoff",
+        year: 2009,
+        sales: 4.56,
+        image: "Bowsersinsidestorycover.jpg.webp"
+      },
+      {
+        title: "Mario & Luigi: Partners in Time",
+        console: "Nintendo DS",
+        category: "Other Spinoff",
+        year: 2005,
+        sales: 1.73,
+        image: "MarioLuigiPartnersTimeBox.jpg.webp"
+      },
+      {
+        title: "New Super Mario Bros.",
+        console: "Nintendo DS",
+        category: "Mainline",
+        year: 2006,
+        sales: 30.8,
+        image: "New_Super_Mario_Bros_box.png.webp"
+      },
+      {
+        title: "Super Mario 64 DS",
+        console: "Nintendo DS",
+        category: "Mainline",
+        year: 2004,
+        sales: 11.06,
+        image: "Sm64ds.jpg"
+      },
+      {
+        title: "Yoshi's Island DS",
+        console: "Nintendo DS",
+        category: "Yoshi",
+        year: 2006,
+        sales: 2.91,
+        image: "YI2boxart.jpg"
+      },
+
+      // Wii
+      {
+        title: "Donkey Kong Country Returns",
+        console: "Wii",
+        category: "Donkey Kong",
+        year: 2010,
+        sales: 6.53,
+        image: "DKCRBoxart.jpg"
+      },
+      {
+        title: "Mario & Sonic at the London 2012 Olympic Games",
+        console: "Wii",
+        category: "Sports",
+        year: 2011,
+        sales: 2.4,
+        image: "MASATLOG_Cover.png"
+      },
+      {
+        title: "Mario & Sonic at the Olympic Winter Games",
+        console: "Wii",
+        category: "Sports",
+        year: 2009,
+        sales: 3.74,
+        image: "MSWG_UScover.jpg"
+      },
+      {
+        title: "Mario Kart Wii",
+        console: "Wii",
+        category: "MarioKart",
+        year: 2008,
+        sales: 37.38,
+        image: "Mkwii.jpg"
+      },
+      {
+        title: "Mario Party 9",
+        console: "Wii",
+        category: "Mario Party",
+        year: 2012,
+        sales: 3.11,
+        image: "MP9Boxart.jpg"
+      },
+      {
+        title: "Mario Sports Mix",
+        console: "Wii",
+        category: "Sports",
+        year: 2010,
+        sales: 1.54,
+        image: "MSM-NAboxart.png"
+      },
+      {
+        title: "Mario Strikers Charged",
+        console: "Wii",
+        category: "Sports",
+        year: 2007,
+        sales: 1.77,
+        image: "USCover_MSCF.jpg"
+      },
+      {
+        title: "New Super Mario Bros. Wii",
+        console: "Wii",
+        category: "Mainline",
+        year: 2009,
+        sales: 30.32,
+        image: "NSMBW_NA_Box_Art.jpg"
+      },
+      {
+        title: "Super Mario All-Stars Limited Edition",
+        console: "Wii",
+        category: "Mainline",
+        year: 2010,
+        sales: 2.24,
+        image: "Cover_SMA25A.jpg"
+      },
+      {
+        title: "Super Mario Galaxy",
+        console: "Wii",
+        category: "Mainline",
+        year: 2007,
+        sales: 12.8,
+        image: "Super_Mario_Galaxy_NA_Box_Art.jpg"
+      },
+      {
+        title: "Super Mario Galaxy 2",
+        console: "Wii",
+        category: "Mainline",
+        year: 2010,
+        sales: 7.41,
+        image: "Smg2boxart.png"
+      },
+      {
+        title: "Super Paper Mario",
+        console: "Wii",
+        category: "Other Spinoff",
+        year: 2007,
+        sales: 4.23,
+        image: "SuperPaperMarioBoxart.jpg"
+      },
+      {
+        title: "Super Smash Bros. Brawl",
+        console: "Wii",
+        category: "Super Smash Bros.",
+        year: 2008,
+        sales: 13.32,
+        image: "SSBB_Cover.jpeg"
+      },
+      {
+        title: "Wario Land: Shake It!",
+        console: "Wii",
+        category: "Wario",
+        year: 2008,
+        sales: 1.0,
+        image: "WarioLandShakeIt.jpg"
+      },
+
+      // Nintendo 3DS
+      {
+        title: "Donkey Kong Country Returns 3D",
+        console: "Nintendo 3DS",
+        category: "Donkey Kong",
+        year: 2013,
+        sales: 1.52,
+        image: "DKCR3Dboxcover.png"
+      },
+      {
+        title: "Luigi's Mansion: Dark Moon",
+        console: "Nintendo 3DS",
+        category: "Luigi",
+        year: 2013,
+        sales: 6.48,
+        image: "LM_Dark_Moon_box_art.jpg"
+      },
+      {
+        title: "Mario & Luigi: Dream Team",
+        console: "Nintendo 3DS",
+        category: "Other Spinoff",
+        year: 2013,
+        sales: 2.08,
+        image: "Box_NA_-_Mario_&_Luigi_Dream_Team.png"
+      },
+      {
+        title: "Mario Kart 7",
+        console: "Nintendo 3DS",
+        category: "MarioKart",
+        year: 2011,
+        sales: 18.99,
+        image: "Mario-Kart-7-Box-Art.jpg"
+      },
+      {
+        title: "Mario Party: Island Tour",
+        console: "Nintendo 3DS",
+        category: "Mario Party",
+        year: 2013,
+        sales: 2.95,
+        image: "Box_NA_-_Mario_Party_Island_Tour.png"
+      },
+      {
+        title: "Mario Party: Star Rush",
+        console: "Nintendo 3DS",
+        category: "Mario Party",
+        year: 2016,
+        sales: 0.9,
+        image: "NA_MPSR_boxart.jpg"
+      },
+      {
+        title: "New Super Mario Bros. 2",
+        console: "Nintendo 3DS",
+        category: "Mainline",
+        year: 2012,
+        sales: 13.42,
+        image: "NSMB2_NA_box_cover.png"
+      },
+      {
+        title: "Super Mario 3D Land",
+        console: "Nintendo 3DS",
+        category: "Mainline",
+        year: 2011,
+        sales: 12.87,
+        image: "SM3DL_UScover.png"
+      },
+      {
+        title: "Super Mario Maker for Nintendo 3DS",
+        console: "Nintendo 3DS",
+        category: "Other Spinoff",
+        year: 2016,
+        sales: 3.17,
+        image: "SuperMarioMaker3DSBoxArt.jpg"
+      },
+      {
+        title: "Super Smash Bros. for Nintendo 3DS",
+        console: "Nintendo 3DS",
+        category: "Super Smash Bros.",
+        year: 2014,
+        sales: 9.63,
+        image: "Super_Smash_Bros_for_Nintendo_3DS_US_final_boxart.jpg"
+      },
+      {
+        title: "Ultimate NES Remix",
+        console: "Nintendo 3DS",
+        category: "Other Spinoff",
+        year: 2014,
+        sales: 0.5,
+        image: "Ultimate-NES-Remix-NA-boxart.png"
+      },
+      {
+        title: "Yoshi's New Island",
+        console: "Nintendo 3DS",
+        category: "Yoshi",
+        year: 2014,
+        sales: 2.06,
+        image: "Yniboxart.jpg"
+      },
+
+      // Wii U
+      {
+        title: "Captain Toad: Treasure Tracker",
+        console: "Wii U",
+        category: "Other Spinoff",
+        year: 2014,
+        sales: 1.58,
+        image: "Captain_Toad_Treasure_Tracker_US_box_final.jpg"
+      },
+      {
+        title: "Donkey Kong Country: Tropical Freeze",
+        console: "Wii U",
+        category: "Donkey Kong",
+        year: 2014,
+        sales: 2.01,
+        image: "DKC-TF_box.jpeg"
+      },
+      {
+        title: "Mario & Sonic at the Sochi 2014 Olympic Winter Games",
+        console: "Wii U",
+        category: "Sports",
+        year: 2013,
+        sales: 0.8,
+        image: "M&S2014_Wii_U_Boxart.jpg"
+      },
+      {
+        title: "Mario Kart 8",
+        console: "Wii U",
+        category: "MarioKart",
+        year: 2014,
+        sales: 8.46,
+        image: "MK8_cover.jpg"
+      },
+      {
+        title: "Mario Party 10",
+        console: "Wii U",
+        category: "Mario Party",
+        year: 2015,
+        sales: 2.27,
+        image: "Mario_Party_10_box.png"
+      },
+      {
+        title: "New Super Luigi U",
+        console: "Wii U",
+        category: "Luigi",
+        year: 2013,
+        sales: 3.07,
+        image: "NSLU_NA_Box_Art.png"
+      },
+      {
+        title: "New Super Mario Bros. U",
+        console: "Wii U",
+        category: "Mainline",
+        year: 2012,
+        sales: 5.8,
+        image: "NSMBU_boxcover.png"
+      },
+      {
+        title: "Nintendo Land",
+        console: "Wii U",
+        category: "Other Spinoff",
+        year: 2012,
+        sales: 5.21,
+        image: "Nintendoland_boxcover.png"
+      },
+      {
+        title: "Super Mario 3D World",
+        console: "Wii U",
+        category: "Mainline",
+        year: 2013,
+        sales: 5.89,
+        image: "Box_NA_-_Super_Mario_3D_World.png"
+      },
+      {
+        title: "Super Mario Maker",
+        console: "Wii U",
+        category: "Other Spinoff",
+        year: 2015,
+        sales: 4.02,
+        image: "Super_Mario_Maker_Wii_U_NA_Boxart.jpg"
+      },
+      {
+        title: "Super Smash Bros. for Wii U",
+        console: "Wii U",
+        category: "Super Smash Bros.",
+        year: 2014,
+        sales: 5.38,
+        image: "SSBWiiU_NA_Boxart.png"
+      },
+      {
+        title: "Yoshi's Wooly World",
+        console: "Wii U",
+        category: "Yoshi",
+        year: 2015,
+        sales: 1.57,
+        image: "YWW_NA_Boxart.png"
+      },
+
+      // Nintendo Switch
+      {
+        title: "Luigi's Mansion 3",
+        console: "Nintendo Switch",
+        category: "Luigi",
+        year: 2019,
+        sales: 14.25,
+        image: "Luigi's_Mansion_3_Boxart.jpg"
+      },
+      {
+        title: "Mario + Rabbids Kingdom Battle",
+        console: "Nintendo Switch",
+        category: "Other Spinoff",
+        year: 2017,
+        sales: 10.0,
+        image: "MarioRabbidsCover.jpg"
+      },
+      {
+        title: "Mario Kart 8 Deluxe",
+        console: "Nintendo Switch",
+        category: "MarioKart",
+        year: 2017,
+        sales: 62.9,
+        image: "MK8_Deluxe_-_Box_NA.png"
+      },
+      {
+        title: "Mario Party Superstars",
+        console: "Nintendo Switch",
+        category: "Mario Party",
+        year: 2021,
+        sales: 12.89,
+        image: "Mario_Party_Superstars_North_American_box_art.jpg"
+      },
+      {
+        title: "Paper Mario: The Origami King",
+        console: "Nintendo Switch",
+        category: "Other Spinoff",
+        year: 2020,
+        sales: 3.34,
+        image: "Paper_Mario_The_Origami_King_Boxart.png"
+      },
+      {
+        title: "Super Mario 3D All-Stars",
+        console: "Nintendo Switch",
+        category: "Mainline",
+        year: 2020,
+        sales: 9.07,
+        image: "Box_NA-Super_Mario_3D_All-Stars.png"
+      },
+      {
+        title: "Super Mario 3D World + Bowser's Fury",
+        console: "Nintendo Switch",
+        category: "Mainline",
+        year: 2021,
+        sales: 13.47,
+        image: "SM3DWBF_Box_NA_Final.png"
+      },
+      {
+        title: "Super Mario Bros. 35",
+        console: "Nintendo Switch",
+        category: "Mainline",
+        year: 2020,
+        sales: 0.0,
+        image: "1920px-Logo-Super_Mario_Bros_35.png.webp"
+      },
+      {
+        title: "Super Mario Bros. Wonder",
+        console: "Nintendo Switch",
+        category: "Mainline",
+        year: 2023,
+        sales: 13.44,
+        image: "SMBW_box_NA.png"
+      },
+      {
+        title: "Super Mario Galaxy + Super Mario Galaxy 2",
+        console: "Nintendo Switch",
+        category: "Mainline",
+        year: 2025,
+        sales: 2.0,
+        image: "Super_Mario_Galaxy_+_Super_Mario_Galaxy_2_US_box_art.jpg"
+      },
+      {
+        title: "Super Mario Maker 2",
+        console: "Nintendo Switch",
+        category: "Other Spinoff",
+        year: 2019,
+        sales: 2.42,
+        image: "SMM2_Box_Art.png"
+      },
+      {
+        title: "Super Mario Odyssey",
+        console: "Nintendo Switch",
+        category: "Mainline",
+        year: 2017,
+        sales: 28.5,
+        image: "SuperMarioOdyssey_-_NA_boxart.jpg"
+      },
+      {
+        title: "Super Mario Party Jamboree",
+        console: "Nintendo Switch",
+        category: "Mario Party",
+        year: 2024,
+        sales: 5.0,
+        image: "Super_Mario_Party_Jamboree_Box_NA.jpg"
+      },
+      {
+        title: "Super Mario RPG",
+        console: "Nintendo Switch",
+        category: "Other Spinoff",
+        year: 2023,
+        sales: 3.31,
+        image: "SMRPG_Switch_box.png"
+      },
+      {
+        title: "Super Smash Bros. Ultimate",
+        console: "Nintendo Switch",
+        category: "Super Smash Bros.",
+        year: 2018,
+        sales: 34.66,
+        image: "SSB_Ultimate_box_art.png"
+      },
+      {
+        title: "Yoshi's Crafted World",
+        console: "Nintendo Switch",
+        category: "Yoshi",
+        year: 2019,
+        sales: 3.35,
+        image: "Yoshi_Craft_World_-_Box_NA.png"
+      },
+
+      // Nintendo Switch 2
+      {
+        title: "Donkey Kong Bananza",
+        console: "Nintendo Switch 2",
+        category: "Donkey Kong",
+        year: 2025,
+        sales: 2.5,
+        image: "Donkey_Kong_Bananza_Final_Box_Art.png"
+      },
+      {
+        title: "Mario Kart World",
+        console: "Nintendo Switch 2",
+        category: "MarioKart",
+        year: 2025,
+        sales: 4.0,
+        image: "Mario_Kart_World_Box_NA.png"
+      },
+      {
+        title: "Mario Tennis Fever",
+        console: "Nintendo Switch 2",
+        category: "Sports",
+        year: 2026,
+        sales: 1.0,
+        image: "OfficalMTFCover.jpg"
+      }
+    ];
+
+    const state = {
+      favoritesOnly: false,
+      console: "All",
+      category: "All",
+      sort: "year-desc",
+      searchQuery: "",
+      selectedGameKey: ""
+    };
+
+    const favoritesFilterBtns = document.querySelectorAll("#favorites-filter-blocks button");
+    const consoleFilterBtns = document.querySelectorAll("#console-filter-blocks button");
+    const categoryFilterBtns = document.querySelectorAll("#category-filter-blocks button");
+    const sortFilterBtns = document.querySelectorAll("#sort-filter-blocks button");
+    const resetBtn = document.getElementById("reset-filters-btn");
+    const gridEl = document.getElementById("games-grid");
+    const resultsCountEl = document.getElementById("results-count");
+    const activeSummaryEl = document.getElementById("active-summary");
+    const quickCategoryBtns = document.querySelectorAll("[data-quick-category]");
+    const quickFavoritesBtns = document.querySelectorAll("[data-quick-favorites]");
+    const searchInputEl = document.getElementById("game-search-input");
+    const clearSearchBtn = document.getElementById("clear-search-btn");
+    const searchResultsEl = document.getElementById("game-search-results");
+
+    function getGameKey(game) {
+      return `${game.title}__${game.console}`;
+    }
+
+    function isFavoriteGame(game) {
+      return FAVORITE_KEYS.has(getGameKey(game));
+    }
+
+    function getFilteredAndSortedGames() {
+      const filtered = GAMES.filter((game) => {
+        const matchFavorites = !state.favoritesOnly || isFavoriteGame(game);
+        const matchConsole = state.console === "All" || game.console === state.console;
+        const matchCategory = state.category === "All" || game.category === state.category;
+        return matchFavorites && matchConsole && matchCategory;
+      });
+
+      return filtered.sort((a, b) => {
+        switch (state.sort) {
+          case "title-asc":
+            return a.title.localeCompare(b.title);
+          case "title-desc":
+            return b.title.localeCompare(a.title);
+          case "year-desc":
+            return b.year - a.year || a.title.localeCompare(b.title);
+          case "year-asc":
+            return a.year - b.year || a.title.localeCompare(b.title);
+          case "sales-desc":
+            return b.sales - a.sales || a.title.localeCompare(b.title);
+          case "sales-asc":
+            return a.sales - b.sales || a.title.localeCompare(b.title);
+          default:
+            return 0;
+        }
+      });
+    }
+
+    function getSearchMatches() {
+      const q = state.searchQuery.trim().toLowerCase();
+      if (!q) return [];
+      return GAMES.filter((game) => {
+        return (
+          game.title.toLowerCase().includes(q) ||
+          game.console.toLowerCase().includes(q) ||
+          game.category.toLowerCase().includes(q)
+        );
+      }).slice(0, 8);
+    }
+
+    function renderSearchDropdown() {
+      const q = state.searchQuery.trim();
+      if (!q) {
+        searchResultsEl.innerHTML = "";
+        searchResultsEl.classList.remove("open");
+        searchInputEl.setAttribute("aria-expanded", "false");
+        return;
+      }
+
+      const matches = getSearchMatches();
+      if (matches.length === 0) {
+        searchResultsEl.innerHTML = `<li class="search-empty">No matching games</li>`;
+      } else {
+        searchResultsEl.innerHTML = matches
+          .map((game) => {
+            const key = getGameKey(game);
+            return `
+              <li role="option" data-game-key="${encodeURIComponent(key)}">
+                <button type="button" class="search-option-btn">
+                  <span class="search-option-title">${game.title}</span>
+                  <span class="search-option-meta">${game.console} • ${game.year}</span>
+                </button>
+              </li>
+            `;
+          })
+          .join("");
+      }
+
+      searchResultsEl.classList.add("open");
+      searchInputEl.setAttribute("aria-expanded", "true");
+    }
+
+    function isRainbowCard(game) {
+      return Boolean(state.selectedGameKey) && getGameKey(game) === state.selectedGameKey;
+    }
+
+    function syncControls() {
+      favoritesFilterBtns.forEach((btn) => {
+        const isOnlyBtn = btn.dataset.favorites === "only";
+        btn.classList.toggle("active", state.favoritesOnly ? isOnlyBtn : !isOnlyBtn);
+      });
+
+      consoleFilterBtns.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.console === state.console);
+      });
+
+      categoryFilterBtns.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.category === state.category);
+      });
+
+      sortFilterBtns.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.sort === state.sort);
+      });
+
+      const favText = state.favoritesOnly ? "My Favorites" : "All Games";
+      const consoleText = state.console === "All" ? "All Consoles" : state.console;
+      const categoryText = state.category === "All" ? "All Categories" : state.category;
+      const searchText = state.searchQuery.trim() ? ` • Search: "${state.searchQuery.trim()}"` : "";
+      activeSummaryEl.textContent = `${favText} • Console: ${consoleText} • Category: ${categoryText}${searchText}`;
+    }
+
+    function getConsoleClass(consoleName) {
+      return `console-${consoleName.toLowerCase().replace(/\s+/g, "-")}`;
+    }
+
+    function renderGames() {
+      syncControls();
+      const games = getFilteredAndSortedGames();
+      resultsCountEl.textContent = `${games.length} ${games.length === 1 ? "game" : "games"}`;
+
+      if (games.length === 0) {
+        gridEl.innerHTML = `<div class="empty-state"><p>No games match the current filter selection.</p></div>`;
+        return;
+      }
+
+      gridEl.innerHTML = games
+        .map((game) => {
+          const imgSrc = game.image ? `assets/${game.image}` : "";
+          const consoleClass = getConsoleClass(game.console);
+          const favorite = isFavoriteGame(game);
+          const cardClasses = [
+            "item-card",
+            favorite ? "is-favorite" : "",
+            isRainbowCard(game) ? "rainbow-match" : ""
+          ]
+            .filter(Boolean)
+            .join(" ");
+          const badgeHtml = favorite
+            ? `<img src="assets/GreenStar_3DWorld.png" alt="Favorite Green Star badge" class="favorite-star-badge">`
+            : "";
+          const imageBlock = imgSrc
+            ? `<img src="${imgSrc}" alt="${game.title} box art" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'), { className: 'tag', textContent: 'No Cover' }));">`
+            : `<span class="tag">No Cover</span>`;
+
+          return `
+            <article class="${cardClasses}" data-game-key="${encodeURIComponent(getGameKey(game))}">
+              ${badgeHtml}
+              <div class="card-image ${consoleClass}">${imageBlock}</div>
+              <div class="card-info">
+                <span class="tag">${game.console} • ${game.category}</span>
+                <h2>${game.title}</h2>
+                <p>Released: ${game.year} • Sales: ${game.sales.toFixed(2)}M</p>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    searchInputEl.addEventListener("input", () => {
+      state.searchQuery = searchInputEl.value;
+      state.selectedGameKey = "";
+      renderSearchDropdown();
+      renderGames();
+    });
+
+    searchInputEl.addEventListener("focus", () => {
+      if (state.searchQuery.trim()) {
+        renderSearchDropdown();
+      }
+    });
+
+    searchResultsEl.addEventListener("click", (event) => {
+      const optionEl = event.target.closest("[data-game-key]");
+      if (!optionEl) return;
+      const key = decodeURIComponent(optionEl.dataset.gameKey);
+      const matchedGame = GAMES.find((g) => getGameKey(g) === key);
+      if (!matchedGame) return;
+
+      state.selectedGameKey = key;
+      state.searchQuery = matchedGame.title;
+      searchInputEl.value = matchedGame.title;
+
+      if (state.favoritesOnly && !isFavoriteGame(matchedGame)) {
+        state.favoritesOnly = false;
+      }
+      if (state.console !== "All" && state.console !== matchedGame.console) {
+        state.console = "All";
+      }
+      if (state.category !== "All" && state.category !== matchedGame.category) {
+        state.category = "All";
+      }
+
+      searchResultsEl.classList.remove("open");
+      searchInputEl.setAttribute("aria-expanded", "false");
+      renderGames();
+
+      const targetCard = gridEl.querySelector(`[data-game-key="${encodeURIComponent(key)}"]`);
+      if (targetCard) {
+        targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      state.searchQuery = "";
+      state.selectedGameKey = "";
+      searchInputEl.value = "";
+      renderSearchDropdown();
+      renderGames();
+      searchInputEl.focus();
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest("#game-search-box")) {
+        searchResultsEl.classList.remove("open");
+        searchInputEl.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    favoritesFilterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.favoritesOnly = btn.dataset.favorites === "only";
+        renderGames();
+      });
+    });
+
+    consoleFilterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.console = btn.dataset.console;
+        renderGames();
+      });
+    });
+
+    categoryFilterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.category = btn.dataset.category;
+        renderGames();
+      });
+    });
+
+    sortFilterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.sort = btn.dataset.sort;
+        renderGames();
+      });
+    });
+
+    quickFavoritesBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.favoritesOnly = true;
+        renderGames();
+      });
+    });
+
+    quickCategoryBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.category = btn.dataset.quickCategory;
+        renderGames();
+      });
+    });
+
+    resetBtn.addEventListener("click", () => {
+      state.favoritesOnly = false;
+      state.console = "All";
+      state.category = "All";
+      state.sort = "year-desc";
+      state.searchQuery = "";
+      state.selectedGameKey = "";
+      searchInputEl.value = "";
+      renderSearchDropdown();
+      renderGames();
+    });
+
+    document.querySelectorAll(".back-to-top-btn").forEach((btn) => {
+      const img = btn.querySelector(".back-to-top-img");
+      const setIdle = () => {
+        img.src = "assets/cataquackidle.png";
+        img.classList.remove("is-attack");
+      };
+      const setAttack = () => {
+        img.src = "assets/catattack.png";
+        img.classList.add("is-attack");
+      };
+
+      btn.addEventListener("mouseenter", setAttack);
+      btn.addEventListener("mouseleave", setIdle);
+      btn.addEventListener("focus", setAttack);
+      btn.addEventListener("blur", setIdle);
+      btn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    const initialParams = new URLSearchParams(window.location.search);
+    const initialFavorites = initialParams.get("favorites");
+    const initialCategory = initialParams.get("category");
+    const initialConsole = initialParams.get("console");
+
+    if (initialFavorites === "1" || initialFavorites === "true") {
+      state.favoritesOnly = true;
+    }
+
+    if (initialCategory && Array.from(categoryFilterBtns).some((b) => b.dataset.category === initialCategory)) {
+      state.category = initialCategory;
+    }
+
+    if (initialConsole && Array.from(consoleFilterBtns).some((b) => b.dataset.console === initialConsole)) {
+      state.console = initialConsole;
+    }
+
+    renderGames();
+  </script>
+</body>
+</html>

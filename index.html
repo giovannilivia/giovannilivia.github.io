@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Super Mario Collection — Home</title>
+  <link rel="stylesheet" href="csstext/style.css">
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="logo">
+      <a href="index.html">
+        <img src="assets/mario-logo.png" alt="Mario Logo" class="logo-img">
+        <span>Mario Collection</span>
+      </a>
+    </div>
+
+    <nav aria-label="Primary Navigation">
+      <ul class="nav-list">
+        <li class="has-dropdown">
+          <a href="games.html">Games</a>
+          <ul class="dropdown-menu">
+            <li class="menu-label">Quick Filter</li>
+            <li><a href="games.html?favorites=1">My Favorites</a></li>
+            <li><a href="games.html?category=Mainline">Mainline</a></li>
+            <li><a href="games.html?category=MarioKart">MarioKart</a></li>
+            <li><a href="games.html?category=Mario%20Party">Mario Party</a></li>
+            <li><a href="games.html?category=Super%20Smash%20Bros.">Super Smash Bros.</a></li>
+            <li><a href="games.html?category=Sports">Sports</a></li>
+            <li><a href="games.html?category=Luigi">Luigi</a></li>
+            <li><a href="games.html?category=Yoshi">Yoshi</a></li>
+            <li><a href="games.html?category=Wario">Wario</a></li>
+            <li><a href="games.html?category=Donkey%20Kong">Donkey Kong</a></li>
+            <li><a href="games.html?category=Other%20Spinoff">Other Spinoff</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <span class="tag">Nintendo Catalog</span>
+        <h1>Super Mario Collection</h1>
+        <p>Browse games across Nintendo DS, Wii, Nintendo 3DS, Wii U, Nintendo Switch, and Nintendo Switch 2.</p>
+        <div class="hero-actions">
+          <a href="games.html" class="reset-btn">Browse All Games</a>
+        </div>
+      </div>
+      <div class="hero-image-placeholder">
+        <img src="assets/MarioGroupShot.png" alt="Super Mario group shot" class="hero-image">
+      </div>
+    </section>
+
+    <section class="status-bar">
+      <div>
+        <h2>My Favorites</h2>
+        <p>Standout picks from across the collection</p>
+      </div>
+      <a href="games.html?favorites=1" class="reset-btn">Filter Favorites in Catalog</a>
+    </section>
+
+    <section id="favorites-grid" class="collection-grid" aria-label="My Favorites">
+      <article class="item-card is-favorite">
+        <img src="assets/GreenStar_3DWorld.png" alt="Favorite Green Star badge" class="favorite-star-badge">
+        <div class="card-image console-nintendo-ds">
+          <img src="assets/Sm64ds.jpg" alt="Super Mario 64 DS box art" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'), { className: 'tag', textContent: 'No Cover' }));">
+        </div>
+        <div class="card-info">
+          <span class="tag">Nintendo DS • Mainline</span>
+          <h3>Super Mario 64 DS</h3>
+          <p>Released: 2004 • Sales: 11.06M</p>
+        </div>
+      </article>
+
+      <article class="item-card is-favorite">
+        <img src="assets/GreenStar_3DWorld.png" alt="Favorite Green Star badge" class="favorite-star-badge">
+        <div class="card-image console-nintendo-switch">
+          <img src="assets/SMM2_Box_Art.png" alt="Super Mario Maker 2 box art" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'), { className: 'tag', textContent: 'No Cover' }));">
+        </div>
+        <div class="card-info">
+          <span class="tag">Nintendo Switch • Other Spinoff</span>
+          <h3>Super Mario Maker 2</h3>
+          <p>Released: 2019 • Sales: 2.42M</p>
+        </div>
+      </article>
+
+      <article class="item-card is-favorite">
+        <img src="assets/GreenStar_3DWorld.png" alt="Favorite Green Star badge" class="favorite-star-badge">
+        <div class="card-image console-nintendo-switch">
+          <img src="assets/MK8_Deluxe_-_Box_NA.png" alt="Mario Kart 8 Deluxe box art" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'), { className: 'tag', textContent: 'No Cover' }));">
+        </div>
+        <div class="card-info">
+          <span class="tag">Nintendo Switch • MarioKart</span>
+          <h3>Mario Kart 8 Deluxe</h3>
+          <p>Released: 2017 • Sales: 62.90M</p>
+        </div>
+      </article>
+
+      <article class="item-card is-favorite">
+        <img src="assets/GreenStar_3DWorld.png" alt="Favorite Green Star badge" class="favorite-star-badge">
+        <div class="card-image console-nintendo-switch">
+          <img src="assets/SSB_Ultimate_box_art.png" alt="Super Smash Bros. Ultimate box art" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'), { className: 'tag', textContent: 'No Cover' }));">
+        </div>
+        <div class="card-info">
+          <span class="tag">Nintendo Switch • Super Smash Bros.</span>
+          <h3>Super Smash Bros. Ultimate</h3>
+          <p>Released: 2018 • Sales: 34.66M</p>
+        </div>
+      </article>
+
+      <article class="item-card is-favorite">
+        <img src="assets/GreenStar_3DWorld.png" alt="Favorite Green Star badge" class="favorite-star-badge">
+        <div class="card-image console-wii">
+          <img src="assets/NSMBW_NA_Box_Art.jpg" alt="New Super Mario Bros. Wii box art" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'), { className: 'tag', textContent: 'No Cover' }));">
+        </div>
+        <div class="card-info">
+          <span class="tag">Wii • Mainline</span>
+          <h3>New Super Mario Bros. Wii</h3>
+          <p>Released: 2009 • Sales: 30.32M</p>
+        </div>
+      </article>
+
+      <article class="item-card is-favorite">
+        <img src="assets/GreenStar_3DWorld.png" alt="Favorite Green Star badge" class="favorite-star-badge">
+        <div class="card-image console-nintendo-switch">
+          <img src="assets/Super_Mario_Party_Jamboree_Box_NA.jpg" alt="Super Mario Party Jamboree box art" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'), { className: 'tag', textContent: 'No Cover' }));">
+        </div>
+        <div class="card-info">
+          <span class="tag">Nintendo Switch • Mario Party</span>
+          <h3>Super Mario Party Jamboree</h3>
+          <p>Released: 2024 • Sales: 5.00M</p>
+        </div>
+      </article>
+
+      <article class="item-card is-favorite">
+        <img src="assets/GreenStar_3DWorld.png" alt="Favorite Green Star badge" class="favorite-star-badge">
+        <div class="card-image console-wii-u">
+          <img src="assets/Box_NA_-_Super_Mario_3D_World.png" alt="Super Mario 3D World box art" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'), { className: 'tag', textContent: 'No Cover' }));">
+        </div>
+        <div class="card-info">
+          <span class="tag">Wii U • Mainline</span>
+          <h3>Super Mario 3D World</h3>
+          <p>Released: 2013 • Sales: 5.89M</p>
+        </div>
+      </article>
+
+      <article class="item-card is-favorite">
+        <img src="assets/GreenStar_3DWorld.png" alt="Favorite Green Star badge" class="favorite-star-badge">
+        <div class="card-image console-wii-u">
+          <img src="assets/Nintendoland_boxcover.png" alt="Nintendo Land box art" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'), { className: 'tag', textContent: 'No Cover' }));">
+        </div>
+        <div class="card-info">
+          <span class="tag">Wii U • Other Spinoff</span>
+          <h3>Nintendo Land</h3>
+          <p>Released: 2012 • Sales: 5.21M</p>
+        </div>
+      </article>
+
+      <article class="item-card is-favorite">
+        <img src="assets/GreenStar_3DWorld.png" alt="Favorite Green Star badge" class="favorite-star-badge">
+        <div class="card-image console-nintendo-3ds">
+          <img src="assets/LM_Dark_Moon_box_art.jpg" alt="Luigi's Mansion: Dark Moon box art" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'), { className: 'tag', textContent: 'No Cover' }));">
+        </div>
+        <div class="card-info">
+          <span class="tag">Nintendo 3DS • Luigi</span>
+          <h3>Luigi's Mansion: Dark Moon</h3>
+          <p>Released: 2013 • Sales: 6.48M</p>
+        </div>
+      </article>
+
+      <article class="item-card is-favorite">
+        <img src="assets/GreenStar_3DWorld.png" alt="Favorite Green Star badge" class="favorite-star-badge">
+        <div class="card-image console-wii-u">
+          <img src="assets/NSMBU_boxcover.png" alt="New Super Mario Bros. U box art" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'), { className: 'tag', textContent: 'No Cover' }));">
+        </div>
+        <div class="card-info">
+          <span class="tag">Wii U • Mainline</span>
+          <h3>New Super Mario Bros. U</h3>
+          <p>Released: 2012 • Sales: 5.80M</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Super Mario Collection Archive</p>
+    <button type="button" class="back-to-top-btn" aria-label="Back to top" title="Back to top">
+      <span class="back-to-top-frame">
+        <img src="assets/cataquackidle.png" alt="Back to top" class="back-to-top-img">
+      </span>
+    </button>
+  </footer>
+
+  <script>
+    document.querySelectorAll(".back-to-top-btn").forEach((btn) => {
+      const img = btn.querySelector(".back-to-top-img");
+      const setIdle = () => {
+        img.src = "assets/cataquackidle.png";
+        img.classList.remove("is-attack");
+      };
+      const setAttack = () => {
+        img.src = "assets/catattack.png";
+        img.classList.add("is-attack");
+      };
+
+      btn.addEventListener("mouseenter", setAttack);
+      btn.addEventListener("mouseleave", setIdle);
+      btn.addEventListener("focus", setAttack);
+      btn.addEventListener("blur", setIdle);
+      btn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+  </script>
+</body>
+</html>
