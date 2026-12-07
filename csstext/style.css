@@ -21,13 +21,15 @@ body {
   background-repeat: no-repeat;
   background-attachment: fixed;
   color: #000;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 ul {
   list-style: none;
 }
 
-button {
+button,
+a.dropdown-trigger {
   font-family: inherit;
   font-size: inherit;
   background: none;
@@ -66,8 +68,16 @@ button {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 18px;
   padding: 20px 32px;
   margin-bottom: 28px;
+  z-index: 40;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .logo a {
@@ -91,14 +101,85 @@ button {
   display: flex;
   gap: 28px;
   align-items: center;
+  margin-right: 12px;
 }
 
-.nav-list a,
+.nav-list > li > a,
 .dropdown-trigger {
   text-decoration: none;
   color: #000;
-  padding: 8px 12px;
+  font-weight: bold;
+  font-size: 1rem;
+  padding: 10px 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 3px solid #000;
+  background-color: #ffe65c;
+  box-shadow: 3px 3px 0 #000;
+  transition: background-color 0.12s ease, transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.nav-list > li > a::after,
+button.dropdown-trigger::after {
+  content: "▼";
+  font-size: 0.72rem;
+}
+
+.nav-list > li > a:hover,
+.dropdown-trigger:hover,
+.has-dropdown:hover > a,
+.has-dropdown:hover > .dropdown-trigger,
+.has-dropdown:focus-within > a,
+.has-dropdown:focus-within > .dropdown-trigger {
+  background-color: #000;
+  color: #fff3a1;
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 #000;
+}
+
+/* Boo Dark/Light Mode Toggle Button & Thwomp Jump-to-Bottom Button (Matched to Footer Mascots) */
+.theme-boo-btn,
+.thwomp-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  border-radius: 0;
+  overflow: visible;
+  z-index: 5;
+}
+
+.header-mascot-frame {
+  width: 104px;
+  height: 104px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.theme-boo-img,
+.thwomp-img {
+  width: 86px;
+  height: 86px;
+  object-fit: contain;
   display: block;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
+  transition: transform 0.16s ease, filter 0.16s ease;
+}
+
+.theme-boo-btn:hover .theme-boo-img,
+.theme-boo-btn:focus-visible .theme-boo-img {
+  transform: scale(1.14) translateY(-2px);
+}
+
+.thwomp-btn:hover .thwomp-img,
+.thwomp-btn:focus-visible .thwomp-img {
+  transform: scale(1.16) translateY(3px);
 }
 
 /* Dropdown Menus */
@@ -114,11 +195,12 @@ button {
   min-width: 225px;
   background-color: #fff3a1;
   border: 3px solid #000;
-  z-index: 10;
+  box-shadow: 4px 4px 0 #000;
+  z-index: 50;
 }
 
 .dropdown-menu {
-  top: 100%;
+  top: calc(100% + 4px);
   right: 0;
 }
 
@@ -227,6 +309,7 @@ button {
   flex-wrap: wrap;
   padding: 24px 32px;
   margin-bottom: 28px;
+  z-index: 10;
 }
 
 .status-bar h1,
@@ -376,6 +459,95 @@ button {
   gap: 20px;
   padding: 26px 32px;
   margin-bottom: 28px;
+}
+
+@keyframes diceQuickSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.dice-block-btn {
+  position: absolute;
+  top: 22px;
+  right: 28px;
+  width: 76px;
+  height: 76px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  border-radius: 0;
+  z-index: 4;
+}
+
+.dice-block-btn:hover .dice-block-img {
+  animation: diceQuickSpin 0.2s linear infinite;
+}
+
+.dice-block-img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  display: block;
+}
+
+.bob-omb-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 84px;
+  overflow: visible;
+  background: none;
+  border: none;
+  border-radius: 0;
+}
+
+.bob-omb-img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  display: block;
+  transform-origin: center center;
+}
+
+.bob-omb-img.is-primed {
+  transform: scale(2.15) translate(16%, -6%);
+}
+
+/* Reusable Black Block + Yellow Text Hover Tag for Interactive Images */
+.mascot-hover-tip::after {
+  content: attr(data-hover-label);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #000;
+  color: #fff3a1;
+  font-family: monospace;
+  font-size: 0.78rem;
+  font-weight: bold;
+  line-height: 1.2;
+  white-space: nowrap;
+  padding: 5px 9px;
+  border: 2px solid #000;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+  z-index: 30;
+}
+
+.mascot-hover-tip:hover::after,
+.mascot-hover-tip:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
 }
 
 .filter-group {
@@ -550,7 +722,7 @@ button {
   text-align: center;
 }
 
-/* Footer & Back to Top Button */
+/* Footer, Item Box & Back to Top Button */
 .site-footer {
   min-height: 128px;
   padding: 38px 32px;
@@ -561,17 +733,25 @@ button {
   font-size: 0.95rem;
 }
 
-.back-to-top-btn {
+.footer-mascots {
   position: absolute;
   right: 28px;
   top: 50%;
   transform: translateY(-50%);
   display: inline-flex;
   align-items: center;
+  gap: 14px;
+}
+
+.item-box-btn,
+.back-to-top-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
 }
 
-.back-to-top-frame {
+.footer-mascot-frame {
   width: 104px;
   height: 104px;
   display: flex;
@@ -579,6 +759,18 @@ button {
   justify-content: center;
   overflow: hidden;
   border-radius: 14px;
+}
+
+.item-box-img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.16s ease;
+}
+
+.item-box-btn:hover .item-box-img {
+  transform: scale(1.12) rotate(8deg);
 }
 
 .back-to-top-img {
@@ -593,6 +785,174 @@ button {
 
 .back-to-top-img.is-attack {
   transform: scale(3.4);
+}
+
+/* ==========================================================================
+   Shadow-Play Alley Dark Mode (Super Mario 3D World)
+   ========================================================================== */
+body.shadow-play-alley {
+  background-color: #090714;
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(124, 77, 255, 0.22), transparent 36%),
+    radial-gradient(circle at 82% 24%, rgba(255, 196, 54, 0.12), transparent 34%),
+    linear-gradient(180deg, #0b0818 0%, #140f29 52%, #080612 100%);
+  color: #f6efff;
+}
+
+body.shadow-play-alley .site-header,
+body.shadow-play-alley .hero,
+body.shadow-play-alley .status-bar,
+body.shadow-play-alley .filters-panel,
+body.shadow-play-alley .item-card,
+body.shadow-play-alley .empty-state,
+body.shadow-play-alley .site-footer {
+  border-color: #ffd447;
+  background-color: #17122c;
+  background-image:
+    radial-gradient(circle, #ffd447 2.75px, transparent 3.25px),
+    radial-gradient(circle, #ffd447 2.75px, transparent 3.25px),
+    radial-gradient(circle, #ffd447 2.75px, transparent 3.25px),
+    radial-gradient(circle, #ffd447 2.75px, transparent 3.25px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65);
+}
+
+body.shadow-play-alley .logo a {
+  color: #fff4bd;
+}
+
+body.shadow-play-alley .nav-list > li > a,
+body.shadow-play-alley .dropdown-trigger {
+  color: #fff4bd;
+  background-color: #261d47;
+  border-color: #ffd447;
+  box-shadow: 3px 3px 0 #ffd447;
+}
+
+body.shadow-play-alley .nav-list > li > a:hover,
+body.shadow-play-alley .dropdown-trigger:hover,
+body.shadow-play-alley .has-dropdown:hover > a,
+body.shadow-play-alley .has-dropdown:hover > .dropdown-trigger,
+body.shadow-play-alley .has-dropdown:focus-within > a,
+body.shadow-play-alley .has-dropdown:focus-within > .dropdown-trigger {
+  background-color: #ffd447;
+  color: #120d24;
+  box-shadow: 2px 2px 0 #8f64ff;
+}
+
+body.shadow-play-alley .dropdown-menu,
+body.shadow-play-alley .submenu,
+body.shadow-play-alley .search-results-dropdown {
+  background-color: #1b1536;
+  border-color: #ffd447;
+  box-shadow: 4px 4px 0 #05040a;
+}
+
+body.shadow-play-alley .dropdown-menu li,
+body.shadow-play-alley .submenu li,
+body.shadow-play-alley .search-results-dropdown li {
+  border-bottom-color: #3a2d66;
+}
+
+body.shadow-play-alley .dropdown-menu a,
+body.shadow-play-alley .dropdown-menu button,
+body.shadow-play-alley .submenu a,
+body.shadow-play-alley .submenu button,
+body.shadow-play-alley .search-option-btn,
+body.shadow-play-alley .search-empty {
+  color: #f6efff;
+}
+
+body.shadow-play-alley .dropdown-menu a:hover,
+body.shadow-play-alley .dropdown-menu button:hover,
+body.shadow-play-alley .submenu a:hover,
+body.shadow-play-alley .submenu button:hover,
+body.shadow-play-alley .search-option-btn:hover {
+  background-color: #2c2154;
+  color: #ffd447;
+}
+
+body.shadow-play-alley .menu-label {
+  background-color: #291f4d;
+  color: #ffd447;
+}
+
+body.shadow-play-alley .search-input-row {
+  border-color: #ffd447;
+  background-color: #100c20;
+}
+
+body.shadow-play-alley .search-input {
+  color: #fff4bd;
+}
+
+body.shadow-play-alley .search-input::placeholder {
+  color: #b7a7e6;
+}
+
+body.shadow-play-alley .search-clear-btn {
+  border-left-color: #ffd447;
+  background-color: #261d47;
+  color: #ffd447;
+}
+
+body.shadow-play-alley .search-clear-btn:hover {
+  background-color: #ffd447;
+  color: #120d24;
+}
+
+body.shadow-play-alley .quick-toggles button,
+body.shadow-play-alley .filter-blocks button,
+body.shadow-play-alley .reset-btn {
+  border-color: #ffd447;
+  background-color: #231a42;
+  color: #f6efff;
+}
+
+body.shadow-play-alley .quick-toggles button:hover,
+body.shadow-play-alley .filter-blocks button:hover,
+body.shadow-play-alley .reset-btn:hover {
+  background-color: #352763;
+  color: #fff4bd;
+}
+
+body.shadow-play-alley .quick-toggles button.active,
+body.shadow-play-alley .quick-toggles button.active:hover,
+body.shadow-play-alley .filter-blocks button.active,
+body.shadow-play-alley .filter-blocks button.active:hover {
+  background-color: #ffd447;
+  color: #120d24;
+  font-weight: bold;
+}
+
+body.shadow-play-alley .filter-meta {
+  border-top-color: #ffd447;
+}
+
+body.shadow-play-alley .card-image,
+body.shadow-play-alley .hero-image-placeholder {
+  border-color: #ffd447;
+  background-color: #362038;
+  background-image:
+    radial-gradient(circle, #ffd447 2.25px, transparent 2.75px),
+    radial-gradient(circle, #ffd447 2.25px, transparent 2.75px),
+    radial-gradient(circle, #ffd447 2.25px, transparent 2.75px),
+    radial-gradient(circle, #ffd447 2.25px, transparent 2.75px);
+}
+
+body.shadow-play-alley .card-info p,
+body.shadow-play-alley .tag,
+body.shadow-play-alley #active-summary {
+  color: #dcd0ff;
+}
+
+body.shadow-play-alley .item-card.rainbow-match {
+  box-shadow: 0 0 0 2px #ffd447, 0 0 22px rgba(255, 212, 71, 0.35);
+}
+
+body.shadow-play-alley .mascot-hover-tip::after {
+  background-color: #ffd447;
+  color: #120d24;
+  border-color: #ffd447;
 }
 
 @media (max-width: 1100px) {
@@ -610,10 +970,30 @@ button {
     justify-self: center;
   }
 
+  .header-controls {
+    gap: 10px;
+  }
+
+  .header-mascot-frame {
+    width: 72px;
+    height: 72px;
+  }
+
+  .theme-boo-img,
+  .thwomp-img {
+    width: 58px;
+    height: 58px;
+  }
+
   .search-box {
     min-width: 100%;
     max-width: 100%;
     flex: 1 1 100%;
+  }
+
+  .dice-block-btn {
+    position: static;
+    align-self: flex-start;
   }
 
   .collection-grid {
@@ -626,7 +1006,7 @@ button {
     padding: 28px 24px;
   }
 
-  .back-to-top-btn {
+  .footer-mascots {
     position: static;
     transform: none;
   }

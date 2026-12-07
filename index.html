@@ -15,27 +15,46 @@
       </a>
     </div>
 
-    <nav aria-label="Primary Navigation">
-      <ul class="nav-list">
-        <li class="has-dropdown">
-          <a href="games.html">Games</a>
-          <ul class="dropdown-menu">
-            <li class="menu-label">Quick Filter</li>
-            <li><a href="games.html?favorites=1">My Favorites</a></li>
-            <li><a href="games.html?category=Mainline">Mainline</a></li>
-            <li><a href="games.html?category=MarioKart">MarioKart</a></li>
-            <li><a href="games.html?category=Mario%20Party">Mario Party</a></li>
-            <li><a href="games.html?category=Super%20Smash%20Bros.">Super Smash Bros.</a></li>
-            <li><a href="games.html?category=Sports">Sports</a></li>
-            <li><a href="games.html?category=Luigi">Luigi</a></li>
-            <li><a href="games.html?category=Yoshi">Yoshi</a></li>
-            <li><a href="games.html?category=Wario">Wario</a></li>
-            <li><a href="games.html?category=Donkey%20Kong">Donkey Kong</a></li>
-            <li><a href="games.html?category=Other%20Spinoff">Other Spinoff</a></li>
-          </ul>
-        </li>
-      </ul>
-    </nav>
+    <div class="header-controls">
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li class="has-dropdown">
+            <a href="games.html">Games</a>
+            <ul class="dropdown-menu">
+              <li class="menu-label">Quick Filter</li>
+              <li><a href="games.html?favorites=1">My Favorites</a></li>
+              <li><a href="games.html?category=Mainline">Mainline</a></li>
+              <li><a href="games.html?category=MarioKart">MarioKart</a></li>
+              <li><a href="games.html?category=Mario%20Party">Mario Party</a></li>
+              <li><a href="games.html?category=Super%20Smash%20Bros.">Super Smash Bros.</a></li>
+              <li><a href="games.html?category=Sports">Sports</a></li>
+              <li><a href="games.html?category=Luigi">Luigi</a></li>
+              <li><a href="games.html?category=Yoshi">Yoshi</a></li>
+              <li><a href="games.html?category=Wario">Wario</a></li>
+              <li><a href="games.html?category=Donkey%20Kong">Donkey Kong</a></li>
+              <li><a href="games.html?category=Other%20Spinoff">Other Spinoff</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+      <button
+        type="button"
+        id="theme-toggle-btn"
+        class="theme-boo-btn mascot-hover-tip"
+        data-hover-label="switch to light mode"
+        aria-label="Switch to light mode"
+        title="Toggle Shadow-Play Alley Dark Mode"
+      >
+        <span class="header-mascot-frame">
+          <img
+            src="assets/1920px-Boo_Artwork_-_Mario_Party_Island_Tour.png"
+            alt="Dark mode Boo toggle"
+            class="theme-boo-img"
+          >
+        </span>
+      </button>
+    </div>
   </header>
 
   <main>
@@ -55,13 +74,13 @@
 
     <section class="status-bar">
       <div>
-        <h2>My Favorites</h2>
-        <p>Standout picks from across the collection</p>
+        <h2>Green Star Collection</h2>
+        <p>My Favorites</p>
       </div>
       <a href="games.html?favorites=1" class="reset-btn">Filter Favorites in Catalog</a>
     </section>
 
-    <section id="favorites-grid" class="collection-grid" aria-label="My Favorites">
+    <section id="favorites-grid" class="collection-grid" aria-label="Green Star Collection — My Favorites">
       <article class="item-card is-favorite">
         <img src="assets/GreenStar_3DWorld.png" alt="Favorite Green Star badge" class="favorite-star-badge">
         <div class="card-image console-nintendo-ds">
@@ -186,14 +205,130 @@
 
   <footer class="site-footer">
     <p>Super Mario Collection Archive</p>
-    <button type="button" class="back-to-top-btn" aria-label="Back to top" title="Back to top">
-      <span class="back-to-top-frame">
-        <img src="assets/cataquackidle.png" alt="Back to top" class="back-to-top-img">
-      </span>
-    </button>
+    <div class="footer-mascots">
+      <button type="button" class="item-box-btn mascot-hover-tip" data-hover-label="random game" aria-label="Pick a random game" title="Random Game (Item Box)">
+        <span class="footer-mascot-frame">
+          <img src="assets/Item_Box_Mario_Kart_.png" alt="Random game item box" class="item-box-img">
+        </span>
+      </button>
+      <button type="button" class="back-to-top-btn mascot-hover-tip" data-hover-label="back to top" aria-label="Back to top" title="Back to top">
+        <span class="footer-mascot-frame">
+          <img src="assets/cataquackidle.png" alt="Back to top" class="back-to-top-img">
+        </span>
+      </button>
+    </div>
   </footer>
 
   <script>
+    const HOME_GAMES = [
+      { title: "Super Mario 64 DS", console: "Nintendo DS" },
+      { title: "Super Mario Maker 2", console: "Nintendo Switch" },
+      { title: "Mario Kart 8 Deluxe", console: "Nintendo Switch" },
+      { title: "Super Smash Bros. Ultimate", console: "Nintendo Switch" },
+      { title: "New Super Mario Bros. Wii", console: "Wii" },
+      { title: "Super Mario Party Jamboree", console: "Nintendo Switch" },
+      { title: "Super Mario 3D World", console: "Wii U" },
+      { title: "Nintendo Land", console: "Wii U" },
+      { title: "Luigi's Mansion: Dark Moon", console: "Nintendo 3DS" },
+      { title: "New Super Mario Bros. U", console: "Wii U" }
+    ];
+
+    const THEME_STORAGE_KEY = "marioCollectionTheme";
+    const BOO_REGULAR_SRC = "assets/1920px-Boo_Artwork_-_Mario_Party_Island_Tour.png";
+    const BOO_SHY_SRC = "assets/Boo_Shy_Artwork.png";
+    const BOO_BOMB_SRC = "assets/DMW-BombBoo.png";
+
+    const themeToggleBtn = document.getElementById("theme-toggle-btn");
+    const themeBooImg = themeToggleBtn ? themeToggleBtn.querySelector(".theme-boo-img") : null;
+    let isBooHovered = false;
+
+    function isDarkMode() {
+      return document.body.classList.contains("shadow-play-alley");
+    }
+
+    function syncBooToggleVisual() {
+      if (!themeToggleBtn || !themeBooImg) return;
+
+      if (isDarkMode()) {
+        themeBooImg.src = isBooHovered ? BOO_SHY_SRC : BOO_REGULAR_SRC;
+        themeBooImg.alt = isBooHovered ? "Shy Boo hover state" : "Boo dark mode toggle";
+        themeToggleBtn.dataset.hoverLabel = "switch to light mode";
+        themeToggleBtn.setAttribute("aria-label", "Switch to light mode");
+      } else {
+        themeBooImg.src = BOO_BOMB_SRC;
+        themeBooImg.alt = "Bomb Boo light mode toggle";
+        themeToggleBtn.dataset.hoverLabel = "switch to dark mode";
+        themeToggleBtn.setAttribute("aria-label", "Switch to dark mode");
+      }
+    }
+
+    function applyTheme(dark, persist = true) {
+      document.body.classList.toggle("shadow-play-alley", dark);
+      if (!dark) {
+        isBooHovered = false;
+      }
+      syncBooToggleVisual();
+
+      if (persist) {
+        try {
+          localStorage.setItem(THEME_STORAGE_KEY, dark ? "shadow-play-alley" : "light");
+        } catch (_) {
+          // Ignore storage errors in restricted contexts
+        }
+      }
+    }
+
+    if (themeToggleBtn && themeBooImg) {
+      themeToggleBtn.addEventListener("click", () => {
+        applyTheme(!isDarkMode(), true);
+      });
+
+      themeToggleBtn.addEventListener("mouseenter", () => {
+        if (!isDarkMode()) return;
+        isBooHovered = true;
+        syncBooToggleVisual();
+      });
+
+      themeToggleBtn.addEventListener("mouseleave", () => {
+        isBooHovered = false;
+        syncBooToggleVisual();
+      });
+
+      themeToggleBtn.addEventListener("focus", () => {
+        if (!isDarkMode()) return;
+        isBooHovered = true;
+        syncBooToggleVisual();
+      });
+
+      themeToggleBtn.addEventListener("blur", () => {
+        isBooHovered = false;
+        syncBooToggleVisual();
+      });
+    }
+
+    let savedTheme = null;
+    try {
+      savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+    } catch (_) {
+      savedTheme = null;
+    }
+
+    if (savedTheme === "shadow-play-alley") {
+      applyTheme(true, false);
+    } else {
+      applyTheme(false, false);
+    }
+
+    document.querySelectorAll(".item-box-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const picked = HOME_GAMES[Math.floor(Math.random() * HOME_GAMES.length)];
+        const params = new URLSearchParams({
+          randomGame: `${picked.title}__${picked.console}`
+        });
+        window.location.href = `games.html?${params.toString()}`;
+      });
+    });
+
     document.querySelectorAll(".back-to-top-btn").forEach((btn) => {
       const img = btn.querySelector(".back-to-top-img");
       const setIdle = () => {
