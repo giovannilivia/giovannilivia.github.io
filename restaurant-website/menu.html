@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu — Ezo Sushi Bar &amp; Kitchen</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="subpage-body">
+
+    <aside class="ezo-sidebar">
+        <div class="logo-lockup">
+            <div class="ezo-stack">
+                <button class="e-menu-btn" id="menuToggle" aria-label="Toggle Menu">
+                    <svg viewBox="0 0 48 48" class="letter-svg letter-e">
+                        <line x1="4" y1="4" x2="4" y2="44" class="stem-line" />
+                        <line x1="4" y1="4" x2="44" y2="4" class="bar-top" />
+                        <line x1="4" y1="24" x2="44" y2="24" class="bar-mid" />
+                        <line x1="4" y1="44" x2="44" y2="44" class="bar-bot" />
+                    </svg>
+                </button>
+                <svg viewBox="0 0 48 48" class="letter-svg letter-zo">
+                    <polyline points="4,4 44,4 4,44 44,44" />
+                </svg>
+                <svg viewBox="0 0 48 48" class="letter-svg letter-zo">
+                    <rect x="4" y="4" width="40" height="40" />
+                </svg>
+            </div>
+            <div class="vertical-subtitle">
+                Sushi Bar &amp; Kitchen
+            </div>
+        </div>
+
+        <nav class="nav-drawer" id="navDrawer">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html" class="active-link">Menu</a></li>
+                <li><a href="reservation.html">Reserve</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="subpage-layout" id="menuLayout">
+        <div class="seigaiha-header-strip">
+            <div class="header-title-stack">
+                <!-- M (Conforming to full 4x44 square proportions) -->
+                <svg viewBox="0 0 48 48" class="header-letter-svg">
+                    <polyline points="4,44 4,4 24,24 44,4 44,44" />
+                </svg>
+                <!-- E (with stem) -->
+                <svg viewBox="0 0 48 48" class="header-letter-svg">
+                    <line x1="4" y1="4" x2="4" y2="44" class="stem-line" />
+                    <line x1="4" y1="4" x2="44" y2="4" class="bar-top" />
+                    <line x1="4" y1="24" x2="44" y2="24" class="bar-mid" />
+                    <line x1="4" y1="44" x2="44" y2="44" class="bar-bot" />
+                </svg>
+                <!-- N -->
+                <svg viewBox="0 0 48 48" class="header-letter-svg">
+                    <polyline points="4,44 4,4 44,44 44,4" />
+                </svg>
+                <!-- U -->
+                <svg viewBox="0 0 48 48" class="header-letter-svg">
+                    <polyline points="4,4 4,44 44,44 44,4" />
+                </svg>
+            </div>
+        </div>
+
+        <!-- Interactive Cuisine Filter Navbar -->
+        <div class="cuisine-filter-bar">
+            <span class="filter-label">Filter by Culture:</span>
+            <button type="button" class="cuisine-btn active" data-filter="all">All</button>
+            <button type="button" class="cuisine-btn" data-filter="japan">Japan</button>
+            <button type="button" class="cuisine-btn" data-filter="vietnam">Vietnam</button>
+            <button type="button" class="cuisine-btn" data-filter="thailand">Thailand</button>
+        </div>
+
+        <div class="subpage-container">
+            <div class="menu-grid">
+
+                <!-- Appetizers -->
+                <section class="menu-category">
+                    <h2>Appetizers</h2>
+                    <ul class="menu-list">
+                        <li class="menu-item" data-culture="japan">
+                            <div class="item-header"><span class="item-name">Tuna Tataki</span><span class="item-price">$14</span></div>
+                            <p class="item-desc">Lightly seared tuna, served with ponzu sauce and garnished with daikon and scallions</p>
+                            <span class="item-allergens">Contains: Soy, Wheat (ponzu)</span>
+                        </li>
+                        <li class="menu-item" data-culture="thailand">
+                            <div class="item-header"><span class="item-name">Thai Fish Cakes</span><span class="item-price">$11</span></div>
+                            <p class="item-desc">Deep-fried fish patties with a side of cucumber relish</p>
+                            <span class="item-allergens">Contains: Egg, Peanut (relish)</span>
+                        </li>
+                        <li class="menu-item" data-culture="vietnam">
+                            <div class="item-header"><span class="item-name">Vietnamese Grilled Pork Skewers</span><span class="item-price">$12</span></div>
+                            <p class="item-desc">Marinated pork skewers, served with pickled vegetables and dipping sauce</p>
+                            <span class="item-allergens">Contains: Sesame</span>
+                        </li>
+                        <li class="menu-item" data-culture="japan">
+                            <div class="item-header"><span class="item-name">Crab Rangoon</span><span class="item-price">$9</span></div>
+                            <p class="item-desc">Crispy wontons stuffed with crab and cream cheese, served with sweet chili sauce</p>
+                            <span class="item-allergens">Contains: Dairy, Wheat</span>
+                        </li>
+                        <li class="menu-item" data-culture="japan">
+                            <div class="item-header"><span class="item-name">Shiso Tempura Shrimp</span><span class="item-price">$13</span></div>
+                            <p class="item-desc">Crispy tempura shrimp wrapped in shiso leaves, served with soy dipping sauce</p>
+                            <span class="item-allergens">Contains: Wheat, Soy, Egg</span>
+                        </li>
+                        <li class="menu-item" data-culture="thailand">
+                            <div class="item-header"><span class="item-name">Thai Chicken Satay</span><span class="item-price">$11</span></div>
+                            <p class="item-desc">Grilled marinated chicken skewers served with peanut dipping sauce</p>
+                            <span class="item-allergens">Contains: Peanuts, Tree Nuts (coconut), Soy</span>
+                        </li>
+                        <li class="menu-item" data-culture="vietnam">
+                            <div class="item-header"><span class="item-name">Vietnamese Summer Rolls</span><span class="item-price">$10</span></div>
+                            <p class="item-desc">Shrimp, vermicelli, lettuce, and herbs wrapped in rice paper, served with peanut hoisin dipping sauce</p>
+                            <span class="item-allergens">Contains: Peanuts, Soy, Sesame</span>
+                        </li>
+                        <li class="menu-item" data-culture="japan">
+                            <div class="item-header"><span class="item-name">Spicy Tuna Tartare</span><span class="item-price">$15</span></div>
+                            <p class="item-desc">Diced spicy tuna, avocado, cucumber, and crispy wontons</p>
+                            <span class="item-allergens">Contains: Wheat, Soy, Sesame, Egg (mayo)</span>
+                        </li>
+                        <li class="menu-item" data-culture="japan">
+                            <div class="item-header"><span class="item-name">Edamame</span><span class="item-price">$5</span></div>
+                            <p class="item-desc">Steamed soybeans with sea salt</p>
+                            <span class="item-allergens">Contains: Soy</span>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Salads -->
+                <section class="menu-category">
+                    <h2>Salads</h2>
+                    <ul class="menu-list">
+                        <li class="menu-item" data-culture="japan">
+                            <div class="item-header"><span class="item-name">Seaweed Salad</span><span class="item-price">$7</span></div>
+                            <p class="item-desc">Fresh seaweed with sesame dressing</p>
+                            <span class="item-allergens">Contains: Sesame, Soy</span>
+                        </li>
+                        <li class="menu-item" data-culture="thailand">
+                            <div class="item-header"><span class="item-name">Papaya Salad (Som Tam)</span><span class="item-price">$11</span></div>
+                            <p class="item-desc">Shredded green papaya with lime, peanuts, dried shrimp, and chili</p>
+                            <span class="item-allergens">Contains: Peanuts</span>
+                        </li>
+                        <li class="menu-item" data-culture="japan">
+                            <div class="item-header"><span class="item-name">House Salad</span><span class="item-price">$6</span></div>
+                            <p class="item-desc">Mixed greens, cucumber, carrot, and daikon, with a sesame-ginger dressing</p>
+                            <span class="item-allergens">Contains: Sesame, Soy</span>
+                        </li>
+                        <li class="menu-item" data-culture="thailand">
+                            <div class="item-header"><span class="item-name">Grilled Thai Beef Salad (Yum Neua)</span><span class="item-price">$15</span></div>
+                            <p class="item-desc">Grilled beef slices with fresh herbs, mixed greens, and lime dressing</p>
+                            <span class="item-allergens">Contains: Soy</span>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Soups & Noodles -->
+                <section class="menu-category">
+                    <h2>Soups &amp; Noodles</h2>
+                    <ul class="menu-list">
+                        <li class="menu-item" data-culture="japan">
+                            <div class="item-header"><span class="item-name">Miso Soup</span><span class="item-price">$3</span></div>
+                            <p class="item-desc">Traditional miso broth with tofu, seaweed, and scallions</p>
+                            <span class="item-allergens">Contains: Soy</span>
+                        </li>
+                        <li class="menu-item" data-culture="vietnam">
+                            <div class="item-header"><span class="item-name">Pho with Wagyu Beef</span><span class="item-price">$22</span></div>
+                            <p class="item-desc">Traditional Vietnamese pho broth with thin slices of wagyu beef, rice noodles, fresh herbs, and lime</p>
+                        </li>
+                        <li class="menu-item" data-culture="japan">
+                            <div class="item-header"><span class="item-name">Tempura Udon</span><span class="item-price">$16</span></div>
+                            <p class="item-desc">Thick udon noodles in a light dashi broth, served with shrimp tempura and scallions</p>
+                            <span class="item-allergens">Contains: Wheat, Soy, Egg</span>
+                        </li>
+                        <li class="menu-item" data-culture="thailand">
+                            <div class="item-header"><span class="item-name">Pad Thai Lunch Bowl</span><span class="item-price">$15</span></div>
+                            <p class="item-desc">Stir-fried rice noodles with tofu, egg, peanuts, bean sprouts, and tamarind sauce (choice of shrimp, chicken, or tofu)</p>
+                            <span class="item-allergens">Contains: Peanuts, Egg, Soy</span>
+                        </li>
+                        <li class="menu-item" data-culture="vietnam">
+                            <div class="item-header"><span class="item-name">Vietnamese Vermicelli Bowl</span><span class="item-price">$16</span></div>
+                            <p class="item-desc">Grilled lemongrass chicken or beef, vermicelli noodles, fresh herbs, lettuce, and crushed peanuts with nuoc cham dressing</p>
+                            <span class="item-allergens">Contains: Peanuts, Sesame</span>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Bowls & Combos -->
+                <section class="menu-category">
+                    <h2>Bowls &amp; Combos <span class="jp-sub">(Add miso soup or house salad)</span></h2>
+                    <ul class="menu-list">
+                        <li class="menu-item" data-culture="japan">
+                            <div class="item-header"><span class="item-name">Sushi Lunch Set</span><span class="item-price">$20</span></div>
+                            <p class="item-desc">5 pieces of nigiri (chef's choice) and a California roll, served with miso soup</p>
+                            <span class="item-allergens">Contains: Soy, Wheat, Sesame</span>
+                        </li>
+                        <li class="menu-item" data-culture="japan">
+                            <div class="item-header"><span class="item-name">Teriyaki Salmon Bowl</span><span class="item-price">$21</span></div>
+                            <p class="item-desc">Grilled salmon fillet with teriyaki glaze, served with steamed rice and sautéed vegetables</p>
+                            <span class="item-allergens">Contains: Soy, Wheat, Sesame</span>
+                        </li>
+                        <li class="menu-item" data-culture="japan">
+                            <div class="item-header"><span class="item-name">Poke Bowl</span><span class="item-price">$18</span></div>
+                            <p class="item-desc">Marinated tuna or salmon, seaweed, avocado, and edamame over sushi rice, topped with sesame and soy sauce</p>
+                            <span class="item-allergens">Contains: Soy, Sesame, Wheat</span>
+                        </li>
+                        <li class="menu-item" data-culture="japan">
+                            <div class="item-header"><span class="item-name">Chef's Choice Sushi Platter</span><span class="item-price">$32</span></div>
+                            <p class="item-desc">Selection of the freshest nigiri (10 pieces) and a tuna roll</p>
+                            <span class="item-allergens">Contains: Soy, Wheat</span>
+                        </li>
+                        <li class="menu-item" data-culture="japan">
+                            <div class="item-header"><span class="item-name">Sashimi Platter</span><span class="item-price">$34</span></div>
+                            <p class="item-desc">12 pieces of assorted sashimi, served with wasabi and soy sauce</p>
+                            <span class="item-allergens">Contains: Soy, Wheat</span>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Sushi Rolls -->
+                <section class="menu-category">
+                    <h2>Sushi Rolls</h2>
+                    <ul class="menu-list">
+                        <li class="menu-item" data-culture="japan"><div class="item-header"><span class="item-name">Spicy Tuna Roll</span><span class="item-price">$9</span></div><p class="item-desc">Tuna, spicy mayo, and cucumber</p><span class="item-allergens">Contains: Egg (mayo), Soy, Sesame</span></li>
+                        <li class="menu-item" data-culture="japan"><div class="item-header"><span class="item-name">California Roll</span><span class="item-price">$7</span></div><p class="item-desc">Crab stick, avocado, and cucumber</p><span class="item-allergens">Contains: Egg, Sesame</span></li>
+                        <li class="menu-item" data-culture="japan"><div class="item-header"><span class="item-name">Dragon Roll</span><span class="item-price">$15</span></div><p class="item-desc">Eel, avocado, cucumber, and eel sauce</p><span class="item-allergens">Contains: Soy, Wheat, Sesame</span></li>
+                        <li class="menu-item" data-culture="japan"><div class="item-header"><span class="item-name">Rainbow Roll</span><span class="item-price">$16</span></div><p class="item-desc">California roll topped with assorted sashimi</p><span class="item-allergens">Contains: Soy, Sesame</span></li>
+                        <li class="menu-item" data-culture="japan"><div class="item-header"><span class="item-name">Tempura Shrimp Roll</span><span class="item-price">$11</span></div><p class="item-desc">Crispy tempura shrimp, avocado, and spicy mayo</p><span class="item-allergens">Contains: Wheat, Egg, Soy, Sesame</span></li>
+                        <li class="menu-item" data-culture="japan"><div class="item-header"><span class="item-name">Ezo Signature Roll</span><span class="item-price">$18</span></div><p class="item-desc">Spicy tuna, avocado, cucumber, topped with seared salmon and miso glaze</p><span class="item-allergens">Contains: Soy, Egg, Sesame</span></li>
+                        <li class="menu-item" data-culture="japan"><div class="item-header"><span class="item-name">Tropical Roll</span><span class="item-price">$15</span></div><p class="item-desc">Shrimp tempura, avocado, topped with mango, and drizzled with a pineapple chili sauce</p><span class="item-allergens">Contains: Wheat, Egg, Soy</span></li>
+                        <li class="menu-item" data-culture="japan"><div class="item-header"><span class="item-name">Crispy Volcano Roll</span><span class="item-price">$16</span></div><p class="item-desc">Spicy crab mix and avocado, deep-fried and topped with eel sauce and spicy mayo</p><span class="item-allergens">Contains: Wheat, Egg, Soy</span></li>
+                        <li class="menu-item" data-culture="japan"><div class="item-header"><span class="item-name">Shiso Garden Roll</span><span class="item-price">$10</span></div><p class="item-desc">Cucumber, avocado, pickled radish, and shiso leaf wrapped in soy paper (vegetarian)</p><span class="item-allergens">Contains: Soy, Sesame</span></li>
+                    </ul>
+                </section>
+
+                <!-- Entrees -->
+                <section class="menu-category">
+                    <h2>Entrees</h2>
+                    <ul class="menu-list">
+                        <li class="menu-item" data-culture="japan">
+                            <div class="item-header"><span class="item-name">Grilled Miso Black Cod</span><span class="item-price">$32</span></div>
+                            <p class="item-desc">Marinated black cod fillet grilled to perfection, served with steamed rice and sautéed bok choy</p>
+                            <span class="item-allergens">Contains: Soy, Sesame</span>
+                        </li>
+                        <li class="menu-item" data-culture="thailand">
+                            <div class="item-header"><span class="item-name">Thai Green Curry</span><span class="item-price">$20</span></div>
+                            <p class="item-desc">Creamy coconut curry with chicken, bamboo shoots, bell peppers, and Thai basil, served with jasmine rice</p>
+                            <span class="item-allergens">Contains: Tree Nuts (coconut), Soy</span>
+                        </li>
+                        <li class="menu-item" data-culture="thailand">
+                            <div class="item-header"><span class="item-name">Crispy Peking Duck</span><span class="item-price">$30</span></div>
+                            <p class="item-desc">Slow-roasted duck, served with pancakes, hoisin sauce, and scallions</p>
+                            <span class="item-allergens">Contains: Wheat (pancakes/hoisin), Soy, Sesame</span>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Desserts -->
+                <section class="menu-category">
+                    <h2>Desserts</h2>
+                    <ul class="menu-list">
+                        <li class="menu-item" data-culture="japan"><div class="item-header"><span class="item-name">Mochi Ice Cream</span><span class="item-price">$6</span></div><p class="item-desc">Chewy rice cakes filled with mango, green tea, or strawberry ice cream</p><span class="item-allergens">Contains: Dairy, Soy (some flavors)</span></li>
+                        <li class="menu-item" data-culture="thailand"><div class="item-header"><span class="item-name">Coconut Sticky Rice with Mango</span><span class="item-price">$9</span></div><p class="item-desc">Sweet sticky rice served with ripe mango and coconut sauce drizzle</p><span class="item-allergens">Contains: Tree Nuts (coconut), Sesame</span></li>
+                        <li class="menu-item" data-culture="japan"><div class="item-header"><span class="item-name">Matcha Cheesecake</span><span class="item-price">$8</span></div><p class="item-desc">Creamy green tea cheesecake with a crispy cookie crust</p><span class="item-allergens">Contains: Dairy, Egg, Wheat</span></li>
+                        <li class="menu-item" data-culture="vietnam"><div class="item-header"><span class="item-name">Lychee Sorbet</span><span class="item-price">$6</span></div><p class="item-desc">Light and refreshing lychee sorbet with fresh mint</p></li>
+                    </ul>
+                </section>
+
+                <!-- Drinks -->
+                <section class="menu-category">
+                    <h2>Drinks</h2>
+                    <ul class="menu-list">
+                        <li class="menu-item" data-culture="vietnam">
+                            <div class="item-header"><span class="item-name">Lychee Martini</span><span class="item-price">$13</span></div>
+                            <p class="item-desc">Cocktails: Vodka, lychee puree, and a splash of lime juice</p>
+                        </li>
+                        <li class="menu-item" data-culture="thailand">
+                            <div class="item-header"><span class="item-name">Pandan Gin Fizz</span><span class="item-price">$14</span></div>
+                            <p class="item-desc">Cocktails: Pandan-infused gin, lime, soda, and egg white for a frothy finish</p>
+                            <span class="item-allergens">Contains: Egg (egg white)</span>
+                        </li>
+                        <li class="menu-item" data-culture="japan">
+                            <div class="item-header"><span class="item-name">Pineapple Shiso Smash</span><span class="item-price">$14</span></div>
+                            <p class="item-desc">Cocktails: Fresh pineapple, muddled shiso leaves, rum, and a hint of ginger syrup</p>
+                        </li>
+                        <li class="menu-item" data-culture="japan">
+                            <div class="item-header"><span class="item-name">Tokyo Mule</span><span class="item-price">$13</span></div>
+                            <p class="item-desc">Cocktails: Vodka, ginger beer, lime, and yuzu</p>
+                        </li>
+                        <li class="menu-item" data-culture="japan">
+                            <div class="item-header"><span class="item-name">Sake — Junmai</span><span class="item-price">$12</span></div>
+                            <p class="item-desc">Hakkaisan (Niigata), Shichida (Saga), Kikusui (Niigata)</p>
+                        </li>
+                        <li class="menu-item" data-culture="japan">
+                            <div class="item-header"><span class="item-name">Sake — Junmai Ginjo</span><span class="item-price">$15</span></div>
+                            <p class="item-desc">Dassai 50 (Yamaguchi), Suigei Tokubetsu (Kochi), Tedorigawa "Lady Luck" (Ishikawa)</p>
+                        </li>
+                        <li class="menu-item" data-culture="japan">
+                            <div class="item-header"><span class="item-name">Sake — Daiginjo</span><span class="item-price">$22</span></div>
+                            <p class="item-desc">Kubota Manju (Niigata), Katsuyama Ken (Miyagi), Tatsuriki "Chotokusen" (Hyogo)</p>
+                        </li>
+                        <li class="menu-item" data-culture="japan">
+                            <div class="item-header"><span class="item-name">Sake — Nigori</span><span class="item-price">$12</span></div>
+                            <p class="item-desc">Hakutsuru Sayuri (Hyogo), Shiro Sasa (Akita)</p>
+                        </li>
+                        <li class="menu-item" data-culture="japan">
+                            <div class="item-header"><span class="item-name">Sake — Sparkling</span><span class="item-price">$14</span></div>
+                            <p class="item-desc">Dassai Sparkling 50 (Yamaguchi), Mio (Hyogo)</p>
+                        </li>
+                        <li class="menu-item" data-culture="japan">
+                            <div class="item-header"><span class="item-name">Sake — Specialty</span><span class="item-price">$18</span></div>
+                            <p class="item-desc">Eikun "The Sleeping Beauty" (Kyoto), Isojiman Tokubetsu (Shizuoka)</p>
+                        </li>
+                        <li class="menu-item" data-culture="japan">
+                            <div class="item-header"><span class="item-name">Asahi &amp; Sapporo Beer</span><span class="item-price">$6</span></div>
+                            <p class="item-desc">Japanese Rice Lagers</p>
+                        </li>
+                        <li class="menu-item" data-culture="thailand">
+                            <div class="item-header"><span class="item-name">Singha Beer</span><span class="item-price">$6</span></div>
+                            <p class="item-desc">Thai Lager</p>
+                        </li>
+                        <li class="menu-item" data-culture="vietnam">
+                            <div class="item-header"><span class="item-name">Bia Saigon</span><span class="item-price">$6</span></div>
+                            <p class="item-desc">Vietnamese Lager</p>
+                        </li>
+                    </ul>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

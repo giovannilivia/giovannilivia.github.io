@@ -1,0 +1,812 @@
+:root {
+    --sidebar-w: 220px;
+    --dish-shadow: 0 18px 30px rgba(0, 0, 0, 0.35);
+    --dish-tone: saturate(1.12) contrast(1.05);
+    --seigaiha-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60' viewBox='0 0 120 60'%3E%3Cdefs%3E%3Cg id='wave'%3E%3Ccircle cx='0' cy='0' r='58' fill='%239c8eb3' stroke='%234c3b6e' stroke-width='4'/%3E%3Ccircle cx='0' cy='0' r='44' fill='%239c8eb3' stroke='%234c3b6e' stroke-width='4'/%3E%3Ccircle cx='0' cy='0' r='30' fill='%239c8eb3' stroke='%234c3b6e' stroke-width='4'/%3E%3Ccircle cx='0' cy='0' r='16' fill='%239c8eb3' stroke='%234c3b6e' stroke-width='4'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23wave' x='0' y='30'/%3E%3Cuse href='%23wave' x='120' y='30'/%3E%3Cuse href='%23wave' x='60' y='60'/%3E%3Cuse href='%23wave' x='0' y='90'/%3E%3Cuse href='%23wave' x='120' y='90'/%3E%3C/svg%3E");
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #18181b;
+    color: #ffffff;
+    overflow: hidden;
+}
+
+/* Allow vertical scrolling on subpages while keeping landing page locked */
+body.subpage-body {
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* =========================================
+   SIDEBAR & NAVIGATION DRAWER
+   ========================================= */
+.ezo-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: var(--sidebar-w);
+    height: 100vh;
+    background-color: #ffffff;
+    padding: 45px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 1000;
+}
+
+.logo-lockup {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 18px;
+    padding-bottom: 24px;
+}
+
+.ezo-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+}
+
+.letter-svg {
+    width: 64px;
+    height: 64px;
+    fill: none;
+    stroke-width: 4px;
+    stroke-linecap: square;
+    stroke-linejoin: miter;
+    overflow: visible;
+    display: block;
+}
+
+.e-menu-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: block;
+}
+
+.letter-e {
+    stroke: #000000;
+}
+
+.letter-e .stem-line {
+    stroke-linecap: butt;
+    stroke-dasharray: 40;
+    stroke-dashoffset: 40;
+    transition: stroke-dashoffset 0.25s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.15s ease;
+}
+
+.e-menu-btn:hover .letter-e .stem-line {
+    stroke-dashoffset: 0;
+}
+
+.letter-e line:not(.stem-line) {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+}
+
+.e-menu-btn.open .letter-e .stem-line {
+    opacity: 0 !important;
+    stroke-dashoffset: 40;
+}
+
+.e-menu-btn.open .letter-e .bar-top {
+    transform: translateY(20px) rotate(45deg) scaleX(1.414);
+}
+
+.e-menu-btn.open .letter-e .bar-mid {
+    opacity: 0;
+}
+
+.e-menu-btn.open .letter-e .bar-bot {
+    transform: translateY(-20px) rotate(-45deg) scaleX(1.414);
+}
+
+/* Lighter grey shade for Z and O sidebar letters */
+.letter-zo {
+    stroke: #a1a1aa;
+}
+
+/* Lighter grey shade for the vertical sidebar text */
+.vertical-subtitle {
+    font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    font-size: 15.5px;
+    font-weight: 500;
+    letter-spacing: 0px;
+    line-height: 0.81;
+    color: #a1a1aa;
+    margin-top: -4px;
+    user-select: none;
+}
+
+.nav-drawer {
+    width: 100%;
+    background: transparent;
+    padding: 24px 32px 0 61px;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    pointer-events: none;
+    transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+}
+
+.nav-drawer.active {
+    max-height: 500px;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.nav-drawer ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+}
+
+.nav-drawer a {
+    font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
+    color: #18181b;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    transition: color 0.2s ease, transform 0.2s ease;
+    display: inline-block;
+}
+
+.nav-drawer a:hover,
+.nav-drawer a.active-link {
+    color: #4c3b6e;
+    transform: translateX(4px);
+}
+
+/* =========================================
+   HOME PAGE DIAGONAL PANELS
+   ========================================= */
+.diagonal-layout {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    padding-left: var(--sidebar-w);
+}
+
+.diag-panel {
+    position: absolute;
+    inset: 0;
+    left: var(--sidebar-w);
+    width: calc(100vw - var(--sidebar-w));
+    height: 100vh;
+    overflow: hidden;
+}
+
+.panel-1 {
+    background-color: #3b1528;
+    clip-path: polygon(0% 0%, 42% 0%, 25% 100%, 0% 100%);
+    z-index: 1;
+}
+
+.panel-1-bg {
+    position: absolute;
+    top: 50%;
+    left: 11%;
+    width: auto;
+    height: 115%;
+    object-fit: contain;
+    transform: translate(-50%, -50%) rotate(20deg) scale(1.2);
+    filter: brightness(0.88) contrast(0.92);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.panel-2 {
+    background-color: #4c3b6e;
+    clip-path: polygon(42% 0%, 75% 0%, 58% 100%, 25% 100%);
+    z-index: 2;
+}
+
+.panel-2::before {
+    content: "";
+    position: absolute;
+    inset: -30%;
+    z-index: 0;
+    background-color: #4c3b6e;
+    background-image: var(--seigaiha-pattern);
+    background-size: 96px 48px;
+    transform: rotate(20deg) scale(1.3);
+    pointer-events: none;
+}
+
+.panel-3 {
+    background-color: #9c8eb3;
+    clip-path: polygon(75% 0%, 100% 0%, 100% 100%, 58% 100%);
+    z-index: 3;
+}
+
+.panel-3-bg {
+    position: absolute;
+    top: 50%;
+    left: 84%;
+    width: auto;
+    height: 118%;
+    object-fit: contain;
+    transform: translate(-50%, -50%) rotate(20deg) scale(1.18);
+    filter: brightness(0.9) contrast(0.95);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.panel-dish-link {
+    position: static;
+    cursor: pointer;
+}
+
+.panel-dish {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 260px;
+    height: auto;
+    z-index: 4;
+    pointer-events: auto;
+    cursor: pointer;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), filter 0.25s ease;
+}
+
+.panel-dish-link:hover .panel-dish,
+.panel-dish:hover {
+    transform: translate(-50%, -50%) scale(1.05);
+}
+
+.panel-satay-img {
+    top: 47%;
+    left: 15%;
+    width: 265px;
+    max-height: 66vh;
+    object-fit: contain;
+    z-index: 2;
+    mix-blend-mode: normal;
+    clip-path: inset(21% 0% 21% 0%);
+    filter: var(--dish-tone) drop-shadow(0 14px 24px rgba(0, 0, 0, 0.45));
+}
+
+.panel-satay-link:hover .panel-satay-img,
+.panel-satay-img:hover {
+    transform: translate(-50%, -50%) scale(1.05);
+}
+
+.panel-sushi-img {
+    top: 52%;
+    left: 48%;
+    filter: drop-shadow(var(--dish-shadow));
+}
+
+.panel-pho-img {
+    top: 60%;
+    left: 83%;
+    filter: var(--dish-tone) drop-shadow(var(--dish-shadow));
+}
+
+/* =========================================
+   SUBPAGES & MENU STYLES
+   ========================================= */
+.subpage-layout {
+    margin-left: var(--sidebar-w);
+    width: calc(100vw - var(--sidebar-w));
+    min-height: 100vh;
+    background-color: #27272a;
+}
+
+.seigaiha-header-strip {
+    position: relative;
+    overflow: hidden;
+    background-color: #1e172c;
+    padding: 36px 64px;
+    border-bottom: 4px solid #18181b;
+    /* Middle / Base Layer: Darkened Japan Seigaiha wave pattern */
+    background-image:
+        linear-gradient(rgba(16, 14, 24, 0.52), rgba(16, 14, 24, 0.52)),
+        var(--seigaiha-pattern);
+    background-size: auto, 96px 48px;
+    background-repeat: repeat, repeat;
+}
+
+/* Left Diagonal Panel: Thailand Moodboard (Darkened) */
+.seigaiha-header-strip::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+        linear-gradient(rgba(20, 8, 15, 0.56), rgba(20, 8, 15, 0.56)),
+        #3b1528 url("EzoMoodboardThai_Livia.png") 12% center / cover no-repeat;
+    clip-path: polygon(0% 0%, 42% 0%, 25% 100%, 0% 100%);
+    pointer-events: none;
+}
+
+/* Right Diagonal Panel: Vietnam Moodboard (Darkened) */
+.seigaiha-header-strip::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+        linear-gradient(rgba(24, 20, 34, 0.58), rgba(24, 20, 34, 0.58)),
+        #9c8eb3 url("EzoMoodboard_LiviaVietnam.png") 84% center / cover no-repeat;
+    clip-path: polygon(75% 0%, 100% 0%, 100% 100%, 58% 100%);
+    pointer-events: none;
+}
+
+.header-title-stack {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+}
+
+.header-letter-svg {
+    width: 52px;
+    height: 52px;
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 4px;
+    stroke-linecap: square;
+    stroke-linejoin: miter;
+    overflow: visible;
+    filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.85));
+    display: block;
+}
+
+/* Cuisine Filter Bar */
+.cuisine-filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 64px;
+    background-color: #18181b;
+    border-bottom: 1px solid #3f3f46;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.filter-label {
+    font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
+    font-size: 13px;
+    color: #a1a1aa;
+    text-transform: uppercase;
+    margin-right: 8px;
+}
+
+.cuisine-btn {
+    font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
+    background-color: #27272a;
+    border: 1px solid #52525b;
+    color: #a1a1aa;
+    padding: 8px 18px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+}
+
+.cuisine-btn:hover {
+    border-color: #9c8eb3;
+    color: #ffffff;
+}
+
+.cuisine-btn.active {
+    background-color: #4c3b6e;
+    border-color: #4c3b6e;
+    color: #ffffff;
+}
+
+.cuisine-btn[data-filter="all"] {
+    background-color: #ffffff;
+    border-color: #ffffff;
+    color: #000000;
+    font-weight: 600;
+}
+
+.cuisine-btn[data-filter="all"]:hover,
+.cuisine-btn[data-filter="all"].active {
+    background-color: #ffffff;
+    border-color: #ffffff;
+    color: #000000;
+}
+
+/* Active button colors matching the selected culture */
+.cuisine-btn[data-filter="vietnam"].active {
+    background-color: #3f6212;
+    border-color: #a3e635;
+    color: #ecfccb;
+}
+
+.cuisine-btn[data-filter="thailand"].active {
+    background-color: #881337;
+    border-color: #f43f8e;
+    color: #ffe4e6;
+}
+
+/* Menu Item Transition States for Filtering */
+.menu-item {
+    scroll-margin-top: 100px;
+    padding: 12px 14px;
+    border-left: 3px solid transparent;
+    background-color: transparent;
+    transition: opacity 0.3s ease, transform 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.menu-item.dimmed {
+    opacity: 0.25;
+}
+
+/* Japan Highlight (Lavender) */
+.menu-item.highlight-japan,
+.menu-item.dimmed.highlight-japan {
+    opacity: 1 !important;
+    border-left-color: #c4b5fd !important;
+    background-color: rgba(196, 181, 253, 0.12) !important;
+    transform: translateX(4px);
+}
+
+.menu-item.highlight-japan .item-name,
+.menu-item.highlight-japan .menu-item-name,
+.menu-item.highlight-japan .item-header > span:first-child,
+.menu-item.highlight-japan h3,
+.menu-item.highlight-japan h4 {
+    color: #c4b5fd !important;
+    text-shadow: 0 0 12px rgba(196, 181, 253, 0.5) !important;
+}
+
+/* Vietnam Highlight (Lime Green) */
+.menu-item.highlight-vietnam,
+.menu-item.dimmed.highlight-vietnam {
+    opacity: 1 !important;
+    border-left-color: #a3e635 !important;
+    background-color: rgba(163, 230, 53, 0.12) !important;
+    transform: translateX(4px);
+}
+
+.menu-item.highlight-vietnam .item-name,
+.menu-item.highlight-vietnam .menu-item-name,
+.menu-item.highlight-vietnam .item-header > span:first-child,
+.menu-item.highlight-vietnam h3,
+.menu-item.highlight-vietnam h4 {
+    color: #a3e635 !important;
+    text-shadow: 0 0 12px rgba(163, 230, 53, 0.5) !important;
+}
+
+/* Thailand Highlight (Magenta / Maroon) */
+.menu-item.highlight-thailand,
+.menu-item.dimmed.highlight-thailand {
+    opacity: 1 !important;
+    border-left-color: #f43f8e !important;
+    background-color: rgba(244, 63, 142, 0.12) !important;
+    transform: translateX(4px);
+}
+
+.menu-item.highlight-thailand .item-name,
+.menu-item.highlight-thailand .menu-item-name,
+.menu-item.highlight-thailand .item-header > span:first-child,
+.menu-item.highlight-thailand h3,
+.menu-item.highlight-thailand h4 {
+    color: #f43f8e !important;
+    text-shadow: 0 0 12px rgba(244, 63, 142, 0.5) !important;
+}
+
+.subpage-container {
+    padding: 56px 64px;
+    max-width: 1140px;
+}
+
+.about-subpage-container {
+    padding: 36px 64px 28px;
+}
+
+.about-two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 48px;
+    align-items: start;
+    margin-bottom: 0;
+}
+
+.about-col p:last-child {
+    margin-bottom: 0;
+}
+
+.about-owners-section h2 {
+    font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
+    font-size: 20px;
+    margin-bottom: 14px;
+    color: #9c8eb3;
+}
+
+.about-owners-section p {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #d4d4d8;
+    margin-bottom: 14px;
+}
+
+.about-owners-section p:last-child {
+    margin-bottom: 0;
+}
+
+.bottom-video-section {
+    width: 100%;
+    border-top: 4px solid #18181b;
+    background-color: #18181b;
+}
+
+.about-video-section {
+    margin-top: 8px;
+}
+
+.bottom-video {
+    display: block;
+    width: 100%;
+    max-height: 70vh;
+    object-fit: cover;
+    pointer-events: none;
+    user-select: none;
+}
+
+.bottom-video::-webkit-media-controls,
+.bottom-video::-webkit-media-controls-enclosure,
+.bottom-video::-webkit-media-controls-panel {
+    display: none !important;
+    -webkit-appearance: none;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 48px;
+}
+
+.menu-category h2 {
+    font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
+    font-size: 20px;
+    color: #ffffff;
+    border-bottom: 2px solid #ffffff;
+    padding-bottom: 10px;
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    transition: border-bottom-color 0.3s ease;
+}
+
+/* Correlating rule colors when a culture filter is active */
+.subpage-layout.filter-japan .menu-category h2 {
+    border-bottom-color: #c4b5fd;
+}
+
+.subpage-layout.filter-vietnam .menu-category h2 {
+    border-bottom-color: #a3e635;
+}
+
+.subpage-layout.filter-thailand .menu-category h2 {
+    border-bottom-color: #f43f8e;
+}
+
+.jp-sub {
+    font-size: 13px;
+    color: #a1a1aa;
+    font-weight: 400;
+}
+
+.menu-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.item-header {
+    display: flex;
+    justify-content: space-between;
+    font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.item-desc {
+    font-size: 14px;
+    color: #a1a1aa;
+    line-height: 1.5;
+}
+
+.item-allergens {
+    display: block;
+    margin-top: 6px;
+    font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.4px;
+    color: #a1a1aa;
+}
+
+.menu-item.highlight-japan .item-allergens {
+    color: #c4b5fd !important;
+}
+
+.menu-item.highlight-vietnam .item-allergens {
+    color: #a3e635 !important;
+}
+
+.menu-item.highlight-thailand .item-allergens {
+    color: #f43f8e !important;
+}
+
+/* Two-Column Split (Reservation & Contact) */
+.two-col-split {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 48px;
+    align-items: start;
+}
+
+.ezo-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background-color: #18181b;
+    padding: 36px;
+    border: 1px solid #3f3f46;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
+    font-size: 13px;
+    color: #a1a1aa;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
+    background-color: #27272a;
+    border: 1px solid #52525b;
+    color: #ffffff;
+    padding: 12px 14px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #9c8eb3;
+}
+
+.ezo-btn {
+    font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
+    background-color: #4c3b6e;
+    color: #ffffff;
+    border: none;
+    padding: 14px 24px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    margin-top: 8px;
+}
+
+.ezo-btn:hover {
+    background-color: #624d8c;
+}
+
+.form-feedback {
+    font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
+    font-size: 14px;
+    color: #9c8eb3;
+    min-height: 20px;
+}
+
+.info-card {
+    background-color: #18181b;
+    padding: 36px;
+    border-left: 4px solid #4c3b6e;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.info-card h3 {
+    font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
+    font-size: 18px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.info-card p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #d4d4d8;
+}
+
+/* About Page */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 56px;
+}
+
+.about-block h2 {
+    font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
+    font-size: 20px;
+    margin-bottom: 16px;
+    color: #9c8eb3;
+}
+
+.about-block p {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #d4d4d8;
+    margin-bottom: 16px;
+}
+
+.pillars-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.pillar-card {
+    background-color: #18181b;
+    padding: 28px;
+    border-top: 3px solid #4c3b6e;
+}
+
+.pillar-num {
+    font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
+    font-size: 13px;
+    color: #9c8eb3;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.pillar-card h3 {
+    font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.pillar-card p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #a1a1aa;
+}

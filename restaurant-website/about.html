@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us — Ezo Sushi Bar &amp; Kitchen</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="subpage-body">
+
+    <aside class="ezo-sidebar">
+        <div class="logo-lockup">
+            <div class="ezo-stack">
+                <button class="e-menu-btn" id="menuToggle" aria-label="Toggle Menu">
+                    <svg viewBox="0 0 48 48" class="letter-svg letter-e">
+                        <line x1="4" y1="4" x2="4" y2="44" class="stem-line" />
+                        <line x1="4" y1="4" x2="44" y2="4" class="bar-top" />
+                        <line x1="4" y1="24" x2="44" y2="24" class="bar-mid" />
+                        <line x1="4" y1="44" x2="44" y2="44" class="bar-bot" />
+                    </svg>
+                </button>
+                <svg viewBox="0 0 48 48" class="letter-svg letter-zo">
+                    <polyline points="4,4 44,4 4,44 44,44" />
+                </svg>
+                <svg viewBox="0 0 48 48" class="letter-svg letter-zo">
+                    <rect x="4" y="4" width="40" height="40" />
+                </svg>
+            </div>
+            <div class="vertical-subtitle">
+                Sushi Bar &amp; Kitchen
+            </div>
+        </div>
+
+        <nav class="nav-drawer" id="navDrawer">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="reservation.html">Reservation</a></li>
+                <li><a href="about.html" class="active-link">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="subpage-layout">
+        <div class="seigaiha-header-strip">
+            <div class="header-title-stack">
+                <!-- A -->
+                <svg viewBox="0 0 48 48" class="header-letter-svg">
+                    <polyline points="4,44 4,4 44,4 44,44" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="square"/>
+                    <line x1="4" y1="24" x2="44" y2="24" stroke="currentColor" stroke-width="5" stroke-linecap="square"/>
+                </svg>
+                <!-- B -->
+                <svg viewBox="0 0 48 48" class="header-letter-svg">
+                    <line x1="4" y1="4" x2="4" y2="44" stroke="currentColor" stroke-width="5" stroke-linecap="square"/>
+                    <line x1="4" y1="4" x2="44" y2="4" stroke="currentColor" stroke-width="5" stroke-linecap="square"/>
+                    <line x1="4" y1="24" x2="26" y2="24" stroke="currentColor" stroke-width="5" stroke-linecap="square"/>
+                    <line x1="4" y1="44" x2="44" y2="44" stroke="currentColor" stroke-width="5" stroke-linecap="square"/>
+                    <polyline points="44,4 44,18 26,24 44,30 44,44" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/>
+                </svg>
+                <!-- O -->
+                <svg viewBox="0 0 48 48" class="header-letter-svg"><rect x="4" y="4" width="40" height="40" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="square"/></svg>
+                <!-- U (Elongated to full 44px depth matching square grid) -->
+                <svg viewBox="0 0 48 48" class="header-letter-svg">
+                    <polyline points="4,4 4,44 44,44 44,4" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="square"/>
+                </svg>
+                <!-- T -->
+                <svg viewBox="0 0 48 48" class="header-letter-svg"><line x1="4" y1="4" x2="44" y2="4" stroke="currentColor" stroke-width="5" stroke-linecap="square"/><line x1="24" y1="4" x2="24" y2="44" stroke="currentColor" stroke-width="5" stroke-linecap="square"/></svg>
+            </div>
+        </div>
+
+        <div class="subpage-container about-subpage-container">
+            <div class="about-grid about-two-col">
+                <div class="about-block about-col">
+                    <p>Ezo Kitchen &amp; Sushi Bar is a new sushi and Asian fusion restaurant opening in the suburbs of Long Island, co-owned equally (50/50) by Michael Chen and Daniel Martinez.</p>
+                    <p>Ezo combines the cuisine of three Asian countries: Japan, Vietnam, and Thailand. We combine the cultures in a balanced harmony while retaining the diversity and integrity of each.</p>
+                    <p>The name &ldquo;Ezo&rdquo; references Hokkaido&rsquo;s history and connects to Michael&rsquo;s family heritage&mdash;his grandparents emigrated from northern Japan.</p>
+                </div>
+
+                <div class="about-block about-col about-owners-section">
+                    <h2>About the Owners</h2>
+                    <p>Both partners bring valuable expertise: Michael is Japanese-American (third generation, sansei) and trained under several master sushi chefs in Los Angeles and Tokyo before working in restaurant management. Daniel spent five years studying culinary traditions throughout Asia, including formal training in Japanese kaiseki cuisine in Kyoto and working in professional kitchens in Vietnam and Thailand. They met at a culinary institute and bonded over their shared passion for Asian cuisine.</p>
+                    <p>Michael brings deep knowledge of Japanese cuisine and cultural context, while Daniel contributes his training in Vietnamese and Thai cooking. Both are invested in doing this respectfully and authentically.</p>
+                </div>
+            </div>
+        </div>
+
+        <section class="bottom-video-section about-video-section" aria-label="Sushi belt video">
+            <video src="sushibelt.mp4" class="bottom-video" autoplay muted loop playsinline disablePictureInPicture controlsList="nodownload nofullscreen noremoteplayback"></video>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

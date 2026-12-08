@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reserve a Table — Ezo Sushi Bar &amp; Kitchen</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="subpage-body">
+
+    <aside class="ezo-sidebar">
+        <div class="logo-lockup">
+            <div class="ezo-stack">
+                <button class="e-menu-btn" id="menuToggle" aria-label="Toggle Menu">
+                    <svg viewBox="0 0 48 48" class="letter-svg letter-e">
+                        <line x1="4" y1="4" x2="4" y2="44" class="stem-line" />
+                        <line x1="4" y1="4" x2="44" y2="4" class="bar-top" />
+                        <line x1="4" y1="24" x2="44" y2="24" class="bar-mid" />
+                        <line x1="4" y1="44" x2="44" y2="44" class="bar-bot" />
+                    </svg>
+                </button>
+                <svg viewBox="0 0 48 48" class="letter-svg letter-zo">
+                    <polyline points="4,4 44,4 4,44 44,44" />
+                </svg>
+                <svg viewBox="0 0 48 48" class="letter-svg letter-zo">
+                    <rect x="4" y="4" width="40" height="40" />
+                </svg>
+            </div>
+            <div class="vertical-subtitle">
+                Sushi Bar &amp; Kitchen
+            </div>
+        </div>
+
+        <nav class="nav-drawer" id="navDrawer">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="reservation.html" class="active-link">Reservation</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="subpage-layout">
+        <header class="seigaiha-header-strip">
+            <div class="header-title-stack">
+                <!-- R -->
+                <svg viewBox="0 0 48 48" class="header-letter-svg" aria-hidden="true">
+                    <polyline points="4,44 4,4 44,4 44,24 4,24" />
+                    <line x1="24" y1="24" x2="44" y2="44" />
+                </svg>
+                <!-- E -->
+                <svg viewBox="0 0 48 48" class="header-letter-svg" aria-hidden="true">
+                    <line x1="4" y1="4" x2="4" y2="44" />
+                    <line x1="4" y1="4" x2="44" y2="4" />
+                    <line x1="4" y1="24" x2="44" y2="24" />
+                    <line x1="4" y1="44" x2="44" y2="44" />
+                </svg>
+                <!-- S -->
+                <svg viewBox="0 0 48 48" class="header-letter-svg" aria-hidden="true">
+                    <polyline points="44,4 4,4 4,24 44,24 44,44 4,44" />
+                </svg>
+                <!-- E -->
+                <svg viewBox="0 0 48 48" class="header-letter-svg" aria-hidden="true">
+                    <line x1="4" y1="4" x2="4" y2="44" />
+                    <line x1="4" y1="4" x2="44" y2="4" />
+                    <line x1="4" y1="24" x2="44" y2="24" />
+                    <line x1="4" y1="44" x2="44" y2="44" />
+                </svg>
+                <!-- R -->
+                <svg viewBox="0 0 48 48" class="header-letter-svg" aria-hidden="true">
+                    <polyline points="4,44 4,4 44,4 44,24 4,24" />
+                    <line x1="24" y1="24" x2="44" y2="44" />
+                </svg>
+                <!-- V -->
+                <svg viewBox="0 0 48 48" class="header-letter-svg" aria-hidden="true">
+                    <line x1="4" y1="4" x2="4" y2="34" />
+                    <line x1="44" y1="4" x2="44" y2="34" />
+                    <line x1="4" y1="34" x2="18" y2="44" />
+                    <line x1="18" y1="44" x2="30" y2="44" />
+                    <line x1="30" y1="44" x2="44" y2="34" />
+                </svg>
+                <!-- E -->
+                <svg viewBox="0 0 48 48" class="header-letter-svg" aria-hidden="true">
+                    <line x1="4" y1="4" x2="4" y2="44" />
+                    <line x1="4" y1="4" x2="44" y2="4" />
+                    <line x1="4" y1="24" x2="44" y2="24" />
+                    <line x1="4" y1="44" x2="44" y2="44" />
+                </svg>
+            </div>
+        </header>
+
+        <div class="subpage-container two-col-split">
+            <form class="ezo-form" id="reservationForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="res-date">Date</label>
+                        <input type="date" id="res-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="res-time">Time</label>
+                        <select id="res-time" required>
+                            <option value="17:30">5:30 PM</option>
+                            <option value="18:15">6:15 PM</option>
+                            <option value="19:00" selected>7:00 PM</option>
+                            <option value="19:45">7:45 PM</option>
+                            <option value="20:30">8:30 PM</option>
+                            <option value="21:15">9:15 PM</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="res-guests">Party Size</label>
+                        <select id="res-guests" required>
+                            <option value="1">1 Guest</option>
+                            <option value="2" selected>2 Guests</option>
+                            <option value="3">3 Guests</option>
+                            <option value="4">4 Guests</option>
+                            <option value="5">5 Guests</option>
+                            <option value="6">6 Guests</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="res-seating">Seating Preference</label>
+                        <select id="res-seating">
+                            <option value="counter">Hinoki Sushi Counter</option>
+                            <option value="dining">Main Dining Room</option>
+                            <option value="booth">Private Corner Booth</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="res-name">Full Name</label>
+                    <input type="text" id="res-name" placeholder="Kenji Sato" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="res-email">Email</label>
+                        <input type="email" id="res-email" placeholder="guest@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="res-phone">Phone Number</label>
+                        <input type="tel" id="res-phone" placeholder="(212) 555-0194" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="res-notes">Dietary Restrictions or Occasion</label>
+                    <textarea id="res-notes" rows="3" placeholder="Allergies, celebrations, or seating requests..."></textarea>
+                </div>
+
+                <button type="submit" class="ezo-btn">Confirm Reservation</button>
+                <p class="form-feedback" id="resFeedback"></p>
+            </form>
+
+            <div class="info-card">
+                <h3>Dining Policies</h3>
+                <p><strong>Sushi Counter:</strong> Our 10-seat hinoki wood counter offers direct interaction with our head itamae. Recommended for nigiri tasting and omakase.</p>
+                <p><strong>Grace Period:</strong> We hold reservations for 15 minutes past the scheduled time. Please call ahead if you are running late.</p>
+                <p><strong>Large Parties:</strong> For groups of 7 or more, please contact our events team directly via our Contact page.</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        document.getElementById('reservationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('res-name').value;
+            const date = document.getElementById('res-date').value;
+            const time = document.getElementById('res-time').options[document.getElementById('res-time').selectedIndex].text;
+            const guests = document.getElementById('res-guests').value;
+            document.getElementById('resFeedback').textContent = `Thank you, ${name}. Your table for ${guests} on ${date} at ${time} is confirmed.`;
+            this.reset();
+        });
+    </script>
+</body>
+</html>

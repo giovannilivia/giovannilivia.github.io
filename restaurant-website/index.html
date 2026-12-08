@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ezo Sushi Bar &amp; Kitchen</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <aside class="ezo-sidebar">
+        <div class="logo-lockup">
+            <div class="ezo-stack">
+                <button class="e-menu-btn" id="menuToggle" aria-label="Toggle Menu">
+                    <svg viewBox="0 0 48 48" class="letter-svg letter-e">
+                        <line x1="4" y1="4" x2="4" y2="44" class="stem-line" />
+                        <line x1="4" y1="4" x2="44" y2="4" class="bar-top" />
+                        <line x1="4" y1="24" x2="44" y2="24" class="bar-mid" />
+                        <line x1="4" y1="44" x2="44" y2="44" class="bar-bot" />
+                    </svg>
+                </button>
+
+                <svg viewBox="0 0 48 48" class="letter-svg letter-zo">
+                    <polyline points="4,4 44,4 4,44 44,44" />
+                </svg>
+
+                <svg viewBox="0 0 48 48" class="letter-svg letter-zo">
+                    <rect x="4" y="4" width="40" height="40" />
+                </svg>
+            </div>
+
+            <div class="vertical-subtitle">
+                Sushi Bar &amp; Kitchen
+            </div>
+        </div>
+
+        <nav class="nav-drawer" id="navDrawer">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="reservation.html">Reservation</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="diagonal-layout">
+        <section class="diag-panel panel-1">
+            <img src="EzoMoodboardThai_Livia.png" alt="" aria-hidden="true" class="panel-1-bg">
+            <a href="menu.html?filter=thailand#satay-ezo" aria-label="View Chicken Satay EZO on Thai menu" class="panel-dish-link panel-satay-link">
+                <img src="satayEZO.png" alt="Chicken Satay EZO" class="panel-dish panel-satay-img">
+            </a>
+        </section>
+        <section class="diag-panel panel-2">
+            <a href="menu.html?filter=japan#rangoon-z" aria-label="View Crispy Rangoon Z on Japan menu" class="panel-dish-link panel-sushi-link">
+                <img src="rangZriracha.png" alt="Crispy Rangoon Z with Sriracha" class="panel-dish panel-sushi-img">
+            </a>
+        </section>
+        <section class="diag-panel panel-3">
+            <img src="EzoMoodboard_LiviaVietnam.png" alt="" aria-hidden="true" class="panel-3-bg">
+            <a href="menu.html?filter=vietnam#pho-ezo" aria-label="View Pho Bowl EZO on Vietnam menu" class="panel-dish-link panel-pho-link">
+                <img src="phEZo.png" alt="Pho Bowl EZO" class="panel-dish panel-pho-img">
+            </a>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

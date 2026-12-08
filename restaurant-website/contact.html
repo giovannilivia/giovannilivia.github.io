@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact — Ezo Sushi Bar &amp; Kitchen</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="subpage-body">
+
+    <aside class="ezo-sidebar">
+        <div class="logo-lockup">
+            <div class="ezo-stack">
+                <button class="e-menu-btn" id="menuToggle" aria-label="Toggle Menu">
+                    <svg viewBox="0 0 48 48" class="letter-svg letter-e">
+                        <line x1="4" y1="4" x2="4" y2="44" class="stem-line" />
+                        <line x1="4" y1="4" x2="44" y2="4" class="bar-top" />
+                        <line x1="4" y1="24" x2="44" y2="24" class="bar-mid" />
+                        <line x1="4" y1="44" x2="44" y2="44" class="bar-bot" />
+                    </svg>
+                </button>
+
+                <svg viewBox="0 0 48 48" class="letter-svg letter-zo">
+                    <polyline points="4,4 44,4 4,44 44,44" />
+                </svg>
+
+                <svg viewBox="0 0 48 48" class="letter-svg letter-zo">
+                    <rect x="4" y="4" width="40" height="40" />
+                </svg>
+            </div>
+
+            <div class="vertical-subtitle">
+                Sushi Bar &amp; Kitchen
+            </div>
+        </div>
+
+        <nav class="nav-drawer" id="navDrawer">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="reservation.html">Reservation</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html" class="active-link">Contact</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="subpage-layout">
+        <header class="seigaiha-header-strip">
+            <div class="header-title-stack">
+                <!-- C -->
+                <svg viewBox="0 0 48 48" class="header-letter-svg" aria-hidden="true">
+                    <polyline points="44,4 4,4 4,44 44,44" />
+                </svg>
+                <!-- O -->
+                <svg viewBox="0 0 48 48" class="header-letter-svg" aria-hidden="true">
+                    <rect x="4" y="4" width="40" height="40" />
+                </svg>
+                <!-- N -->
+                <svg viewBox="0 0 48 48" class="header-letter-svg" aria-hidden="true">
+                    <polyline points="4,44 4,4 44,44 44,4" />
+                </svg>
+                <!-- T -->
+                <svg viewBox="0 0 48 48" class="header-letter-svg" aria-hidden="true">
+                    <line x1="4" y1="4" x2="44" y2="4" />
+                    <line x1="24" y1="4" x2="24" y2="44" />
+                </svg>
+                <!-- A -->
+                <svg viewBox="0 0 48 48" class="header-letter-svg" aria-hidden="true">
+                    <polyline points="4,44 4,4 44,4 44,44" />
+                    <line x1="4" y1="24" x2="44" y2="24" />
+                </svg>
+                <!-- C -->
+                <svg viewBox="0 0 48 48" class="header-letter-svg" aria-hidden="true">
+                    <polyline points="44,4 4,4 4,44 44,44" />
+                </svg>
+                <!-- T -->
+                <svg viewBox="0 0 48 48" class="header-letter-svg" aria-hidden="true">
+                    <line x1="4" y1="4" x2="44" y2="4" />
+                    <line x1="24" y1="4" x2="24" y2="44" />
+                </svg>
+            </div>
+        </header>
+
+        <section class="subpage-container">
+            <div class="two-col-split">
+                <form class="ezo-form">
+                    <div class="form-group">
+                        <label for="contactName">Name</label>
+                        <input type="text" id="contactName" name="name" required placeholder="Your name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contactEmail">Email</label>
+                        <input type="email" id="contactEmail" name="email" required placeholder="you@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contactMessage">Message</label>
+                        <textarea id="contactMessage" name="message" rows="4" required placeholder="How can we help?"></textarea>
+                    </div>
+
+                    <button type="submit" class="ezo-btn">Send Message</button>
+                    <p class="form-feedback" aria-live="polite"></p>
+                </form>
+
+                <aside class="info-card">
+                    <h3>Get in Touch</h3>
+                    <p>Ezo Sushi Bar &amp; Kitchen<br>Long Island, NY</p>
+                    <p>ezokitchen@gmail.com</p>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
